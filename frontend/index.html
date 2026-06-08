@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeStay — Hotel Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+
+<!-- UI polish only: giữ nguyên ID, class lõi, onclick và script logic hiện tại -->
+<style>
+  :root{
+    --lux-gold:#c9a96e;
+    --lux-gold-2:#f2d394;
+    --lux-ink:#0b1020;
+    --lux-panel:rgba(15,23,42,.72);
+    --lux-border:rgba(201,169,110,.18);
+    --lux-soft:rgba(255,255,255,.055);
+  }
+
+  body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+
+  /* Login: luxury split layout */
+  .login-overlay{
+    position:fixed;
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding:28px;
+    background:
+      linear-gradient(90deg,rgba(7,10,18,.96) 0%,rgba(11,16,32,.92) 48%,rgba(7,10,18,.72) 100%),
+      url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+  }
+  .login-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+  .login-shell{
+    width:min(1080px,100%);
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) 440px;
+    gap:24px;
+    position:relative;
+    z-index:2;
+  }
+  .login-showcase{
+    min-height:620px;
+    border:1px solid var(--lux-border);
+    border-radius:28px;
+    padding:36px;
+    background:
+      radial-gradient(circle at 16% 20%,rgba(201,169,110,.18),transparent 28%),
+      linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+    backdrop-filter:blur(22px);
+    box-shadow:0 24px 80px rgba(0,0,0,.42);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+  }
+  .login-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:max-content;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(201,169,110,.25);
+    color:var(--lux-gold-2);
+    background:rgba(201,169,110,.08);
+    font-size:.78rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .login-headline{max-width:620px;margin-top:24px;}
+  .login-headline h2{
+    font-size:clamp(2.2rem,4.8vw,4.8rem);
+    line-height:1;
+    letter-spacing:-.06em;
+    margin:0 0 18px;
+    color:#fff;
+  }
+  .login-headline strong{
+    background:linear-gradient(135deg,#fff5d6,var(--lux-gold),#a07840);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .login-headline p{max-width:560px;color:rgba(240,236,228,.72);font-size:1rem;line-height:1.75;}
+  .login-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;}
+  .login-metric{
+    padding:16px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.055);
+  }
+  .login-metric b{display:block;font-size:1.28rem;color:#fff;margin-bottom:4px;}
+  .login-metric span{font-size:.74rem;color:rgba(240,236,228,.62);}
+  .login-feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .login-feature{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:12px;
+    border-radius:16px;
+    background:rgba(0,0,0,.16);
+    border:1px solid rgba(255,255,255,.08);
+    color:rgba(240,236,228,.78);
+    font-size:.78rem;
+    line-height:1.45;
+  }
+  .login-feature i{color:var(--lux-gold-2);margin-top:2px;}
+
+  .login-card{
+    width:100%;
+    max-width:none;
+    border-radius:28px;
+    padding:30px;
+    border:1px solid rgba(201,169,110,.24);
+    background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(15,23,42,.68));
+    backdrop-filter:blur(24px);
+    box-shadow:0 24px 80px rgba(0,0,0,.48);
+  }
+  .login-logo{text-align:left;margin-bottom:22px;}
+  .login-logo .logo-icon{margin-bottom:14px;}
+  .login-logo h1{font-size:1.55rem;letter-spacing:-.04em;margin:0;color:#fff;}
+  .login-logo p{margin-top:4px;color:var(--text-muted);}
+  .login-form .form-group{margin-bottom:14px;}
+  .login-form label{font-weight:700;color:rgba(240,236,228,.78);}
+  .login-form input,
+  .password-wrap input{
+    min-height:46px;
+    border-radius:14px!important;
+  }
+  .btn-login{min-height:48px;border-radius:14px!important;font-weight:800;letter-spacing:.02em;}
+  .login-demo-box{
+    margin-top:20px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+  }
+  .login-demo-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
+    color:var(--text-muted);
+    font-size:.75rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .login-demo-chip{
+    font-size:.65rem;
+    color:var(--lux-gold-2);
+    padding:3px 8px;
+    border:1px solid rgba(201,169,110,.24);
+    border-radius:999px;
+    background:rgba(201,169,110,.08);
+  }
+  .demo-account{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.075);
+    border-radius:14px;
+    cursor:pointer;
+    transition:.18s ease;
+  }
+  .demo-account:hover{transform:translateY(-1px);border-color:rgba(201,169,110,.34);background:rgba(201,169,110,.07);}
+  .demo-account + .demo-account{margin-top:8px;}
+  .demo-account-main{display:flex;align-items:center;gap:10px;min-width:0;}
+  .demo-icon{
+    width:30px;height:30px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.075);
+    flex-shrink:0;
+  }
+  .demo-user{font-size:.8rem;font-weight:800;color:var(--text-primary,#fff);}
+  .demo-pass{font-size:.7rem;color:var(--text-muted);margin-top:1px;}
+  .demo-role{font-size:.68rem;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(99,102,241,.13);color:#a5b4fc;white-space:nowrap;}
+
+  /* Shell layout polish */
+  .app{background:
+    radial-gradient(circle at 20% 0%,rgba(99,102,241,.08),transparent 28%),
+    radial-gradient(circle at 80% 8%,rgba(201,169,110,.07),transparent 32%),
+    var(--bg-main,#0f172a);
+  }
+  .sidebar{
+    border-right:1px solid rgba(255,255,255,.08);
+    box-shadow:16px 0 60px rgba(0,0,0,.18);
+  }
+  .sidebar-header{padding-top:18px;}
+  .sidebar-user{
+    margin:10px 14px 14px;
+    border:1px solid rgba(201,169,110,.14);
+    background:linear-gradient(135deg,rgba(201,169,110,.12),rgba(99,102,241,.08));
+    border-radius:18px;
+  }
+  .sidebar-search{margin:0 14px 16px;border-radius:14px;}
+  .nav-section-label{margin-top:16px;}
+  .nav-item{border-radius:14px;margin:3px 10px;}
+  .nav-item.active{box-shadow:0 10px 30px rgba(99,102,241,.16);}
+  #nav-admin-section{display:block;}
+
+  .topbar{
+    min-height:66px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(15,23,42,.72);
+    backdrop-filter:blur(18px);
+  }
+  .breadcrumb{
+    min-height:38px;
+    padding:0 14px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.045);
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .topbar-clock{
+    padding:9px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
+    color:var(--text-secondary);
+    font-weight:700;
+  }
+  .topbar-btn,.topbar-user{border-radius:999px;}
+  .page-area{padding-top:24px;}
+
+  /* Modal polish */
+  .modal-box{border-radius:24px!important;overflow:hidden;}
+  .modal-header{background:linear-gradient(135deg,rgba(201,169,110,.08),rgba(99,102,241,.06));}
+  .confirm-box{border-radius:24px!important;}
+
+  @media(max-width:980px){
+    .login-shell{grid-template-columns:1fr;max-width:520px;}
+    .login-showcase{display:none;}
+    .login-overlay{padding:18px;}
+  }
+  @media(max-width:720px){
+    .topbar-clock{display:none;}
+    .login-card{padding:24px;}
+  }
+</style>
+</head>
+<body class="dark-mode" id="app-body">
+
+<!-- ═══════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════ -->
+<div id="login-screen" class="login-overlay">
+  <div class="login-bg">
+    <div class="login-bg-orb orb-1"></div>
+    <div class="login-bg-orb orb-2"></div>
+    <div class="login-bg-orb orb-3"></div>
+  </div>
+
+  <div class="login-shell">
+    <section class="login-showcase" aria-label="LuxeStay operations overview">
+      <div>
+        <div class="login-eyebrow"><i class="fa-solid fa-crown"></i> Internal Operations Portal</div>
+        <div class="login-headline">
+          <h2>Điều hành chuỗi khách sạn <strong>5 sao</strong> trong một màn hình.</h2>
+          <p>Quản lý đặt phòng, phòng lưu trú, khách hàng, dịch vụ, hóa đơn, nhân sự và báo cáo vận hành theo từng vai trò trong hệ thống LuxeStay.</p>
+        </div>
+        <div class="login-metrics">
+          <div class="login-metric"><b>03</b><span>Chi nhánh vận hành</span></div>
+          <div class="login-metric"><b>24/7</b><span>Theo dõi booking</span></div>
+          <div class="login-metric"><b>RBAC</b><span>Phân quyền theo vai trò</span></div>
+        </div>
+      </div>
+      <div class="login-feature-row">
+        <div class="login-feature"><i class="fa-solid fa-calendar-check"></i><span>Booking state machine: pending, confirmed, check-in, check-out.</span></div>
+        <div class="login-feature"><i class="fa-solid fa-door-open"></i><span>Theo dõi trạng thái phòng và giá theo từng loại phòng.</span></div>
+        <div class="login-feature"><i class="fa-solid fa-chart-line"></i><span>Báo cáo doanh thu, công suất và hiệu suất chi nhánh.</span></div>
+      </div>
+    </section>
+
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon"><i class="fa-solid fa-gem"></i></div>
+        <h1>LuxeStay</h1>
+        <p>Hotel Management System v2.0</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label><i class="fa-regular fa-user"></i>&nbsp; Tài khoản</label>
+          <input type="text" id="login-username" placeholder="Nhập tên đăng nhập" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i>&nbsp; Mật khẩu</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+            <button type="button" class="toggle-pw" onclick="togglePassword()" aria-label="Hiện hoặc ẩn mật khẩu">
+              <i class="fa-regular fa-eye" id="eye-icon"></i>
+            </button>
+          </div>
+        </div>
+        <div id="login-error" class="login-error hidden">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Tài khoản hoặc mật khẩu không đúng</span>
+        </div>
+        <button type="submit" class="btn-login" id="login-btn">
+          <span class="btn-text">Đăng nhập hệ thống</span>
+          <span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        </button>
+      </form>
+
+      <div class="login-demo-box">
+        <div class="login-demo-title">
+          <span>Tài khoản demo</span>
+          <span class="login-demo-chip">Click để điền nhanh</span>
+        </div>
+        <div class="demo-account" onclick="fillLogin('boss','boss123')">
+          <div class="demo-account-main">
+            <div class="demo-icon"><i class="fa-solid fa-crown" style="color:#c084fc"></i></div>
+            <div><div class="demo-user">boss</div><div class="demo-pass">boss123</div></div>
+          </div>
+          <span class="demo-role" style="color:#d8b4fe;background:rgba(124,58,237,.16)">Boss</span>
+        </div>
+        <div class="demo-account" onclick="fillLogin('admin','admin123')">
+          <div class="demo-account-main">
+            <div class="demo-icon"><i class="fa-solid fa-user-tie" style="color:#818cf8"></i></div>
+            <div><div class="demo-user">admin</div><div class="demo-pass">admin123</div></div>
+          </div>
+          <span class="demo-role">Quản lý</span>
+        </div>
+        <div class="demo-account" onclick="fillLogin('mai.nv','pass456')">
+          <div class="demo-account-main">
+            <div class="demo-icon"><i class="fa-solid fa-person-booth" style="color:#60a5fa"></i></div>
+            <div><div class="demo-user">mai.nv</div><div class="demo-pass">pass456</div></div>
+          </div>
+          <span class="demo-role" style="color:#93c5fd;background:rgba(59,130,246,.14)">Lễ tân</span>
+        </div>
+        <div class="demo-account" onclick="fillLogin('hoa.lt','pass321')">
+          <div class="demo-account-main">
+            <div class="demo-icon"><i class="fa-solid fa-calculator" style="color:#fbbf24"></i></div>
+            <div><div class="demo-user">hoa.lt</div><div class="demo-pass">pass321</div></div>
+          </div>
+          <span class="demo-role" style="color:#facc15;background:rgba(245,158,11,.14)">Kế toán</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APPLICATION
+═══════════════════════════════════════════ -->
+<div id="main-app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon"><i class="fa-solid fa-gem"></i></div>
+        <div class="sidebar-brand">
+          <span class="brand-name">LuxeStay</span>
+          <span class="brand-sub">Hotel Management</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Thu gọn menu">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">Admin</div>
+        <div class="user-role" id="user-role"><i class="fa-solid fa-circle status-online"></i> Online</div>
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Tìm chức năng..." id="sidebar-search-input">
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Tổng quan</div>
+      <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+        <div class="nav-indicator"></div>
+      </a>
+
+      <div class="nav-section-label">Vận hành khách sạn</div>
+      <a class="nav-item" data-page="booking" onclick="navigate('booking')">
+        <i class="fa-solid fa-calendar-check"></i><span>Đặt phòng</span>
+        <span class="nav-badge" id="badge-booking">2</span>
+      </a>
+      <a class="nav-item" data-page="rooms" onclick="navigate('rooms')">
+        <i class="fa-solid fa-door-open"></i><span>Quản lý Phòng</span>
+      </a>
+      <a class="nav-item" data-page="guests" onclick="navigate('guests')">
+        <i class="fa-solid fa-users"></i><span>Khách hàng</span>
+      </a>
+      <a class="nav-item" data-page="services" onclick="navigate('services')">
+        <i class="fa-solid fa-concierge-bell"></i><span>Dịch vụ</span>
+      </a>
+
+      <div id="nav-admin-section">
+        <div class="nav-section-label" id="nav-admin-label">Quản trị & tài chính</div>
+        <a class="nav-item" data-page="invoices" onclick="navigate('invoices')" id="nav-invoices">
+          <i class="fa-solid fa-file-invoice-dollar"></i><span>Hóa đơn</span>
+          <span class="nav-badge" id="badge-invoices" style="background:var(--brand-warning)">1</span>
+        </a>
+        <a class="nav-item" data-page="staff" onclick="navigate('staff')" id="nav-staff">
+          <i class="fa-solid fa-id-badge"></i><span>Nhân viên</span>
+        </a>
+        <a class="nav-item" data-page="reports" onclick="navigate('reports')" id="nav-reports">
+          <i class="fa-solid fa-chart-line"></i><span>Báo cáo</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-theme" onclick="toggleTheme()">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+        <span id="theme-label">Dark</span>
+      </button>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Thoát</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content" id="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()" title="Mở menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="breadcrumb" id="breadcrumb">
+          <i class="fa-solid fa-house" style="color:var(--text-muted);font-size:0.8rem"></i>
+          <span>Dashboard</span>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-clock" id="topbar-clock"></div>
+        <button class="topbar-btn" onclick="openNotifications()" title="Thông báo">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notif-dot" id="notif-dot"></span>
+        </button>
+        <button class="topbar-btn" title="Toàn màn hình" onclick="toggleFullscreen()">
+          <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+        </button>
+        <div class="topbar-user" onclick="openProfile()">
+          <div class="user-avatar-sm" id="topbar-avatar">A</div>
+          <span id="topbar-name">Admin</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;color:var(--text-muted)"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE AREA -->
+    <div class="page-area" id="page-area">
+      <div class="flex-center" style="height:300px">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /main-app -->
+
+<!-- ═══ MODAL ═══ -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title">Chi tiết</h3>
+      <button class="modal-close" onclick="closeModalDirect()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- Template for Add/Edit Room modal (used by rooms.js if present) -->
+<template id="add-room-template">
+  <div class="add-room-modal">
+    <div class="form-grid">
+      <div class="form-group-modal">
+        <label class="form-label">Khách sạn <span class="required">*</span></label>
+        <select class="form-select" id="f-hotel">
+          <!-- hotel options injected dynamically by rooms.js -->
+        </select>
+      </div>
+      <div class="form-group-modal">
+        <label class="form-label">Loại phòng <span class="required">*</span></label>
+        <select class="form-select" id="f-type">
+          <!-- options injected dynamically by rooms.js if needed -->
+        </select>
+      </div>
+      <div class="form-group-modal">
+        <label class="form-label">Tên phòng <span class="required">*</span></label>
+        <input class="form-input" id="f-name" placeholder="201 - Standard Queen">
+      </div>
+
+      <div class="form-group-modal">
+        <label class="form-label">Mã phòng (Tự động sinh)</label>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input class="form-input" id="f-id" readonly style="flex:1;background:var(--bg-muted);">
+          <div title="Khóa tự động" style="display:flex;align-items:center;padding:6px;background:var(--bg-glass);border-radius:6px"><i class="fa-solid fa-lock"></i></div>
+        </div>
+      </div>
+
+      <div class="form-group-modal">
+        <label class="form-label">Hạng</label>
+        <input class="form-input" id="f-floor" placeholder="2">
+      </div>
+      <div class="form-group-modal">
+        <label class="form-label">Sức chứa (người)</label>
+        <input class="form-input" id="f-cap" type="number" placeholder="2">
+      </div>
+
+      <div class="form-group-modal">
+        <label class="form-label">Giá/đêm (VNĐ) <span class="required">*</span></label>
+        <input class="form-input" id="f-price" type="number" placeholder="1,200,000">
+        <div class="form-note">Giá tự cập nhật theo loại phòng. Chỉ Boss có thể chỉnh sửa.</div>
+      </div>
+
+      <div class="form-group-modal">
+        <label class="form-label">Diện tích (m²)</label>
+        <input class="form-input" id="f-area" type="number" placeholder="25">
+      </div>
+      <div class="form-group-modal">
+        <label class="form-label">Trạng thái</label>
+        <select class="form-select" id="f-status">
+          <option value="available">Còn trống</option>
+          <option value="occupied">Đang thuê</option>
+          <option value="maintenance">Bảo trì</option>
+          <option value="reserved">Đã đặt</option>
+        </select>
+      </div>
+
+      <div class="form-group-modal span-2">
+        <label class="form-label">Tiện nghi (cách nhau bằng dấu phẩy)</label>
+        <input class="form-input" id="f-amen" placeholder="WiFi,TV,AC,Minibar">
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- ═══ CONFIRM ═══ -->
+<div id="confirm-overlay" class="modal-overlay hidden" style="z-index:1100">
+  <div class="confirm-box">
+    <div class="confirm-icon" id="confirm-icon"><i class="fa-solid fa-circle-question" style="color:var(--brand-warning)"></i></div>
+    <h4 id="confirm-title">Xác nhận</h4>
+    <p id="confirm-message">Bạn có chắc chắn?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="confirmCancel()">Huỷ bỏ</button>
+      <button class="btn btn-danger" id="confirm-ok">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toast-container"></div>
+<!-- Notification panel injected by js/notifications.js -->
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS — order matters!
+═══════════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/rooms.js"></script>
+<script src="js/pages/guests.js"></script>
+<script src="js/pages/booking.js"></script>
+<script src="js/pages/services.js"></script>
+<script src="js/pages/invoices.js"></script>
+<script src="js/pages/staff.js"></script>
+<script src="js/pages/reports.js"></script>
+
+<script>
+// Extra helpers not in app.js
+function fillLogin(u, p) {
+  document.getElementById('login-username').value = u;
+  document.getElementById('login-password').value = p;
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+    document.getElementById('fullscreen-icon').className = 'fa-solid fa-compress';
+  } else {
+    document.exitFullscreen();
+    document.getElementById('fullscreen-icon').className = 'fa-solid fa-expand';
+  }
+}
+// Update pending badges dynamically
+function updateBadges() {
+  const pending = DB.bookings.filter(b=>b.status==='pending').length;
+  const pendInv = DB.invoices.filter(i=>i.status==='pending').length;
+  const bkBadge = document.getElementById('badge-booking');
+  const invBadge = document.getElementById('badge-invoices');
+  if (bkBadge)  { bkBadge.textContent = pending; bkBadge.style.display = pending ? '' : 'none'; }
+  if (invBadge) { invBadge.textContent = pendInv; invBadge.style.display = pendInv ? '' : 'none'; }
+}
+// Patch navigate to also update badges
+const _origNav = navigate;
+window.navigate = function(page) { _origNav(page); setTimeout(updateBadges, 300); };
+</script>
+</body>
+</html>

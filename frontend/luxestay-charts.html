@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeStay — Sơ đồ Hệ thống</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.0/mermaid.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-dim: #8C6E2F;
+    --ink: #0E0C0A;
+    --charcoal: #1A1714;
+    --surface: #211E1A;
+    --surface-2: #2C2822;
+    --border: #3A342C;
+    --text: #EDE8E0;
+    --text-muted: #A09880;
+    --accent: #D4A853;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── Header ── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 64px 60px 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, transparent 100%);
+  }
+
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  header h1 span {
+    color: var(--gold);
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── TOC nav ── */
+  .toc {
+    position: relative;
+    z-index: 10;
+    padding: 28px 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--charcoal);
+  }
+
+  .toc a {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .toc a:hover {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* ── Main layout ── */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 60px 100px;
+  }
+
+  /* ── Section ── */
+  .chart-section {
+    margin-bottom: 80px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.12em;
+    min-width: 32px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+  }
+
+  /* ── Chart card ── */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .chart-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+    opacity: 0.7;
+  }
+
+  .chart-inner {
+    padding: 36px 40px;
+    overflow-x: auto;
+  }
+
+  /* ── Mermaid override — dark luxury theme ── */
+  .mermaid {
+    display: flex;
+    justify-content: center;
+  }
+
+  .mermaid svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ── Description badge ── */
+  .chart-desc {
+    padding: 14px 40px;
+    border-top: 1px solid var(--border);
+    background: var(--charcoal);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Two-column layout for smaller charts ── */
+  .charts-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 900px) {
+    header, .toc, main { padding-left: 24px; padding-right: 24px; }
+    .charts-2col { grid-template-columns: 1fr; }
+  }
+
+  /* ── Footer ── */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  footer span { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">LuxeStay Hotel Chain — Tài liệu hệ thống</div>
+  <h1>Sơ đồ <span>Luồng hoạt động</span></h1>
+  <p>17 biểu đồ kiến trúc & nghiệp vụ · Frontend / API Gateway / Business Core</p>
+</header>
+
+<nav class="toc">
+  <a href="#s1">01 Kiến trúc</a>
+  <a href="#s2">02 Phân quyền</a>
+  <a href="#s3">03 Đăng nhập</a>
+  <a href="#s4">04 Dashboard</a>
+  <a href="#s5">05 Đặt phòng</a>
+  <a href="#s6">06 Vòng đời Booking</a>
+  <a href="#s7">07 Check-in</a>
+  <a href="#s8">08 Check-out & Hoá đơn</a>
+  <a href="#s9">09 Quản lý phòng</a>
+  <a href="#s10">10 Khách hàng</a>
+  <a href="#s11">11 Dịch vụ</a>
+  <a href="#s12">12 Thanh toán</a>
+  <a href="#s13">13 Nhân viên</a>
+  <a href="#s14">14 Báo cáo</a>
+  <a href="#s15">15 Luồng API</a>
+  <a href="#s16">16 Design Patterns</a>
+  <a href="#s17">17 Tổng quan</a>
+</nav>
+
+<main>
+
+<!-- 01 -->
+<section class="chart-section" id="s1">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Kiến trúc tổng quan</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    U[Người dùng: Quản lý / Lễ tân / Kế toán / Buồng phòng]
+    FE[Frontend SPA<br/>index.html + app.js + pages/*.js]
+    DBJS[Kho dữ liệu demo trên trình duyệt<br/>frontend/js/data.js]
+    API[C# .NET API Gateway<br/>Controllers + Middleware + Services]
+    BRIDGE[P/Invoke Bridge<br/>HotelBridgeService]
+    CPP[C++ Business Core<br/>Domain + Repository + Patterns]
+    CSV[(CSV Data Files<br/>hotels rooms guests staff bookings services invoices)]
+
+    U -->|Đăng nhập, thao tác UI| FE
+    FE -->|Chế độ demo hiện tại| DBJS
+    FE -. Nếu kết nối thật .->|HTTP REST JSON| API
+    API -->|JWT, log, error handling| API
+    API --> BRIDGE
+    BRIDGE -->|native call char* JSON| CPP
+    CPP -->|CsvRepository load/save| CSV
+    CPP -->|JSON response| BRIDGE
+    BRIDGE --> API
+    API --> FE
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · 3-tier: Frontend → C# API Gateway → C++ Business Core + CSV</div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="chart-section" id="s2">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Phân quyền người dùng</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart LR
+    Login[Đăng nhập]
+    Manager[Manager<br/>admin/admin123]
+    Receptionist[Receptionist<br/>mai.nv/pass456]
+    Housekeeping[Housekeeping<br/>binh.tv/pass789]
+    Accountant[Accountant<br/>hoa.lt/pass321]
+
+    Login --> Manager
+    Login --> Receptionist
+    Login --> Housekeeping
+    Login --> Accountant
+
+    Manager --> M1[Toàn quyền: dashboard, booking, phòng, khách, dịch vụ, hoá đơn, nhân viên, báo cáo]
+    Receptionist --> R1[Đặt phòng, check-in/check-out, khách hàng]
+    Housekeeping --> H1[Cập nhật trạng thái phòng]
+    Accountant --> A1[Hoá đơn, thanh toán, báo cáo tài chính]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart LR · 4 vai trò → quyền tương ứng</div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="chart-section" id="s3">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Luồng đăng nhập</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+sequenceDiagram
+    actor User as Người dùng
+    participant UI as Login UI
+    participant FE as app.js
+    participant Data as DB.staff / C++ StaffRepository
+    participant API as AuthController
+    participant JWT as JwtService
+
+    User->>UI: Nhập username/password
+    UI->>FE: Submit form
+
+    alt Luồng demo frontend hiện tại
+        FE->>Data: DB.auth(username, password)
+        Data-->>FE: Staff hợp lệ hoặc null
+        FE->>FE: Lưu App.currentUser
+        FE->>UI: Mở main-app, điều hướng Dashboard
+    else Luồng API đầy đủ
+        FE->>API: POST /api/auth/login
+        API->>Data: hotel_authenticate qua bridge
+        Data-->>API: Thông tin nhân viên JSON
+        API->>JWT: Generate token từ staffId + role
+        API-->>FE: success + token + staff data
+        FE->>FE: Lưu token/currentUser
+        FE->>UI: Mở main-app, điều hướng Dashboard
+    end
+      </div>
+    </div>
+    <div class="chart-desc">Sequence Diagram · Demo mode vs Full API mode</div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="chart-section" id="s4">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Luồng Dashboard</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Mở Dashboard] --> B[Lấy thống kê phòng, booking, hoá đơn, khách]
+    B --> C[KPI: tổng phòng, phòng trống, đang lưu trú, doanh thu tháng]
+    B --> D[Doanh thu theo tháng]
+    B --> E[Trạng thái phòng: available / occupied / maintenance]
+    B --> F[Công suất từng chi nhánh]
+    B --> G[Booking gần đây]
+    B --> H[Khách VIP/Loyalty]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · KPI + Charts + Danh sách gần đây</div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="chart-section" id="s5">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Luồng đặt phòng tổng quát</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Lễ tân chọn Tạo đặt phòng] --> B[Chọn khách hàng]
+    B --> C[Chọn phòng có status available]
+    C --> D[Nhập ngày check-in/check-out]
+    D --> E[Chọn dịch vụ thêm nếu có]
+    E --> F[Tính số đêm]
+    F --> G[Tính tiền phòng = giá phòng × số đêm]
+    G --> H[Tính tiền dịch vụ]
+    H --> I[Tổng tiền = tiền phòng + dịch vụ - giảm giá]
+    I --> J[Tạo Booking mới status pending]
+    J --> K[Cập nhật phòng thành reserved]
+    K --> L[Hiện toast thành công và render lại danh sách]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · 12 bước từ chọn khách → tạo booking</div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="chart-section" id="s6">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Vòng đời Booking — State Pattern</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+stateDiagram-v2
+    [*] --> pending : Tạo đặt phòng
+    pending --> confirmed : confirm()
+    pending --> cancelled : cancel()
+    confirmed --> checked_in : checkIn()
+    confirmed --> cancelled : cancel()
+    checked_in --> checked_out : checkOut()
+    checked_out --> [*]
+    cancelled --> [*]
+      </div>
+    </div>
+    <div class="chart-desc">State Diagram · C++ State Pattern — booking_domain.h</div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="chart-section" id="s7">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Luồng Check-in</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+sequenceDiagram
+    actor Staff as Lễ tân
+    participant UI as Booking Page
+    participant Booking as Booking Record
+    participant Room as Room Record
+    participant Event as EventBus/C++ optional
+
+    Staff->>UI: Bấm Check-in trên booking confirmed
+    UI->>UI: Hỏi xác nhận
+    Staff->>UI: Đồng ý
+    UI->>Booking: Kiểm tra status == confirmed
+    Booking->>Booking: Cập nhật status = checked_in
+    UI->>Room: Cập nhật room.status = occupied
+    Booking->>Event: publish booking.checkin
+    UI-->>Staff: Toast Check-in thành công
+      </div>
+    </div>
+    <div class="chart-desc">Sequence Diagram · Điều kiện: chỉ booking confirmed mới được check-in</div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="chart-section" id="s8">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Luồng Check-out & Hoá đơn</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Khách yêu cầu trả phòng] --> B[Lễ tân mở booking checked_in]
+    B --> C[Thực hiện Check-out]
+    C --> D[Booking status = checked_out]
+    D --> E[Phòng status = available]
+    E --> F[Tạo/kiểm tra hoá đơn]
+    F --> G[Tính tiền phòng]
+    G --> H[Cộng tiền dịch vụ]
+    H --> I[Trừ giảm giá]
+    I --> J[Tính VAT 10%]
+    J --> K[grandTotal = roomTotal + serviceTotal - discount + tax]
+    K --> L[Hoá đơn status = pending]
+    L --> M[Kế toán/Lễ tân xác nhận thanh toán]
+    M --> N[Hoá đơn status = paid + paymentMethod]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · Check-out → Tạo hoá đơn → Thanh toán</div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="chart-section" id="s9">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2 class="section-title">Quản lý phòng</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Vào Quản lý Phòng] --> B[Đọc danh sách phòng]
+    B --> C[Lọc theo khách sạn / loại / trạng thái / từ khoá]
+    C --> D{Chọn thao tác}
+    D --> E[Xem chi tiết phòng]
+    D --> F[Thêm/Sửa phòng]
+    D --> G[Đổi trạng thái phòng]
+    D --> H[Xoá phòng]
+
+    F --> F1[Validate: mã, tên, giá]
+    F1 --> F2[Lưu thông tin phòng]
+
+    G --> G1[available → occupied → maintenance → reserved → available]
+    G1 --> G2[Cập nhật DB.updateRoomStatus]
+
+    H --> H1[Confirm xoá]
+    H1 --> H2[Xoá khỏi danh sách phòng]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · CRUD phòng + vòng trạng thái 4 bước</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="chart-section" id="s10">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2 class="section-title">Quản lý khách hàng</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Vào Khách hàng] --> B[Hiện danh sách khách]
+    B --> C[Lọc theo loại: Regular / Loyalty / VIP]
+    B --> D[Lọc theo hạng: Standard / Silver / Gold / Platinum / Diamond]
+    B --> E[Tìm theo tên, SĐT, email, CCCD]
+    B --> F{Thao tác}
+    F --> G[Thêm/Sửa khách]
+    F --> H[Xem hồ sơ khách]
+    F --> I[Cộng điểm tích luỹ]
+    F --> J[Xoá khách]
+
+    I --> K[Cập nhật loyaltyPoints]
+    K --> L{Xếp hạng mới}
+    L --> M[≥ 20000: Diamond]
+    L --> N[≥ 10000: Platinum]
+    L --> O[≥ 3000: Gold]
+    L --> P[≥ 500: Silver]
+    L --> Q[Khác: Standard]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · Loyalty tier: Standard → Silver → Gold → Platinum → Diamond</div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="chart-section" id="s11">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <h2 class="section-title">Quản lý dịch vụ</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Vào Dịch vụ] --> B[Hiện danh mục dịch vụ]
+    B --> C[Lọc theo category]
+    B --> D[Tìm theo tên/category/mã]
+    B --> E{Thao tác}
+    E --> F[Thêm dịch vụ]
+    E --> G[Sửa dịch vụ]
+    E --> H[Bật/Tắt available]
+    E --> I[Xoá dịch vụ]
+    F --> J[Dịch vụ có thể được chọn khi tạo booking]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · Restaurant, Spa, Transport, RoomService, Laundry, Minibar, Recreation, VIP, Reception</div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="chart-section" id="s12">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <h2 class="section-title">Luồng hoá đơn & thanh toán</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+sequenceDiagram
+    actor Accountant as Kế toán / Lễ tân
+    participant UI as Invoice Page
+    participant Inv as Invoice Record
+
+    Accountant->>UI: Mở danh sách hoá đơn
+    UI->>Inv: Lọc paid/pending, tìm mã HD/booking/guest
+    Accountant->>UI: Xem chi tiết hoá đơn
+    UI->>Inv: Lấy roomTotal, serviceTotal, discount, tax, grandTotal
+    Accountant->>UI: Bấm Thu tiền
+    UI->>UI: Chọn paymentMethod
+    UI->>Inv: status = paid, paymentMethod = method
+    UI-->>Accountant: Toast Đã thanh toán
+      </div>
+    </div>
+    <div class="chart-desc">Sequence Diagram · pending → paid + paymentMethod</div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="chart-section" id="s13">
+  <div class="section-header">
+    <span class="section-num">13</span>
+    <h2 class="section-title">Quản lý nhân viên</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Manager vào Nhân viên] --> B[Hiện danh sách staff]
+    B --> C[Lọc theo role/chi nhánh/tìm kiếm]
+    B --> D{Thao tác}
+    D --> E[Thêm nhân viên]
+    D --> F[Sửa nhân viên]
+    D --> G[Xem hồ sơ và quyền hạn]
+    D --> H[Xoá nhân viên]
+    H --> I{Có phải tài khoản đang đăng nhập?}
+    I -->|Có| J[Không cho xoá]
+    I -->|Không| K[Xoá sau khi confirm]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · Manager only · Chặn xoá tài khoản đang dùng</div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="chart-section" id="s14">
+  <div class="section-header">
+    <span class="section-num">14</span>
+    <h2 class="section-title">Luồng báo cáo thống kê</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Manager/Accountant vào Báo cáo] --> B[Chọn năm]
+    B --> C[Tính tổng doanh thu đã thu]
+    C --> D[Phân tách doanh thu phòng và dịch vụ]
+    C --> E[Tính tổng giảm giá]
+    C --> F[Vẽ biểu đồ doanh thu theo tháng]
+    C --> G[Thống kê booking theo trạng thái]
+    C --> H[Thống kê hiệu suất từng chi nhánh]
+    C --> I[Doanh thu theo loại phòng]
+    C --> J[Doanh thu theo loại khách]
+    J --> K[In / xuất PDF - placeholder]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · GET /api/reports/dashboard · GET /api/reports/revenue/monthly</div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="chart-section" id="s15">
+  <div class="section-header">
+    <span class="section-num">15</span>
+    <h2 class="section-title">Luồng API & C++ khi chạy đầy đủ</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+sequenceDiagram
+    participant FE as Frontend
+    participant API as C# Controller
+    participant MW as Middleware
+    participant Bridge as HotelBridgeService
+    participant Native as hotel_core DLL/SO
+    participant Repo as C++ CsvRepository
+    participant CSV as data/*.csv
+
+    FE->>API: HTTP request JSON
+    API->>MW: JWT middleware kiểm tra Bearer token
+    API->>Bridge: Gọi hàm bridge tương ứng
+    Bridge->>Native: P/Invoke hotel_* function
+    Native->>Repo: findAll/findById/update/findWhere
+    Repo->>CSV: load/save CSV
+    CSV-->>Repo: Dữ liệu record
+    Repo-->>Native: Vector/Record
+    Native-->>Bridge: char* JSON response
+    Bridge->>Native: hotel_free_string
+    Bridge-->>API: string JSON
+    API-->>FE: application/json
+      </div>
+    </div>
+    <div class="chart-desc">Sequence Diagram · 7 tầng: FE → Controller → Middleware → Bridge → P/Invoke → Repository → CSV</div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="chart-section" id="s16">
+  <div class="section-header">
+    <span class="section-num">16</span>
+    <h2 class="section-title">Design Patterns sử dụng</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart TD
+    A[Singleton] --> A1[HotelChain chỉ có một instance]
+    B[Factory] --> B1[createRoom tạo Standard/Deluxe/Suite theo type]
+    C[State] --> C1[Booking đổi trạng thái hợp lệ]
+    D[Repository] --> D1[IRepository/CsvRepository đọc ghi CSV]
+    E[Observer] --> E1[EventBus publish booking.confirmed/checkin/checkout/cancelled]
+    F[Strategy] --> F1[Discount strategy trong patterns]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart TD · 6 patterns: Singleton, Factory, State, Repository, Observer, Strategy</div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="chart-section" id="s17">
+  <div class="section-header">
+    <span class="section-num">17</span>
+    <h2 class="section-title">Luồng nghiệp vụ tổng quan</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-inner">
+      <div class="mermaid">
+flowchart LR
+    A[Đăng nhập] --> B[Dashboard]
+    B --> C[Quản lý phòng]
+    B --> D[Quản lý khách]
+    D --> E[Tạo booking]
+    C --> E
+    E --> F[Pending]
+    F --> G[Confirmed]
+    G --> H[Checked-in]
+    H --> I[Checked-out]
+    I --> J[Hoá đơn]
+    J --> K[Thanh toán]
+    K --> L[Báo cáo doanh thu]
+      </div>
+    </div>
+    <div class="chart-desc">Flowchart LR · End-to-end journey: Đăng nhập → Báo cáo</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>LuxeStay</span> Hotel Chain System · 17 sơ đồ · Frontend / C# .NET 8 / C++17
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#2C2822',
+      primaryTextColor: '#EDE8E0',
+      primaryBorderColor: '#C9A84C',
+      lineColor: '#C9A84C',
+      secondaryColor: '#1A1714',
+      tertiaryColor: '#211E1A',
+      background: '#0E0C0A',
+      mainBkg: '#2C2822',
+      nodeBorder: '#C9A84C',
+      clusterBkg: '#1A1714',
+      titleColor: '#EDE8E0',
+      edgeLabelBackground: '#1A1714',
+      actorBkg: '#2C2822',
+      actorBorder: '#C9A84C',
+      actorTextColor: '#EDE8E0',
+      actorLineColor: '#C9A84C',
+      signalColor: '#C9A84C',
+      signalTextColor: '#EDE8E0',
+      labelBoxBkgColor: '#2C2822',
+      labelBoxBorderColor: '#C9A84C',
+      labelTextColor: '#EDE8E0',
+      loopTextColor: '#EDE8E0',
+      noteBorderColor: '#8C6E2F',
+      noteBkgColor: '#1A1714',
+      noteTextColor: '#EDE8E0',
+      activationBorderColor: '#C9A84C',
+      activationBkgColor: '#2C2822',
+      sequenceNumberColor: '#0E0C0A',
+      sectionBkgColor: '#1A1714',
+      altSectionBkgColor: '#211E1A',
+      sectionBkgColor2: '#2C2822',
+      taskBorderColor: '#C9A84C',
+      taskBkgColor: '#2C2822',
+      taskTextColor: '#EDE8E0',
+      taskTextLightColor: '#EDE8E0',
+      taskTextOutsideColor: '#EDE8E0',
+      critBorderColor: '#E8D08A',
+      critBkgColor: '#3A342C',
+      todayLineColor: '#C9A84C',
+      fillType0: '#2C2822',
+      fillType1: '#1A1714',
+      fillType2: '#211E1A',
+      fillType3: '#2C2822',
+      fillType4: '#1A1714',
+      fillType5: '#2C2822',
+      fillType6: '#1A1714',
+      fillType7: '#2C2822',
+    },
+    flowchart: { curve: 'basis', padding: 20 },
+    sequence: { mirrorActors: false, messageAlign: 'center' },
+    state: { dividerMargin: 10 },
+    fontSize: 14,
+  });
+
+  // Staggered fade-in for sections
+  const sections = document.querySelectorAll('.chart-section');
+  sections.forEach((s, i) => {
+    s.style.animationDelay = `${i * 0.05}s`;
+  });
+</script>
+</body>
+</html>

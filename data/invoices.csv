@@ -1,0 +1,4 @@
+id,booking_id,guest_id,staff_id,issue_date,due_date,room_total,service_total,discount,tax,grand_total,status,payment_method
+INV001,BK001,G001,S004,2025-05-15,2025-05-15,27500000,2800000,500000,3060000,32860000,paid,Credit Card
+INV002,BK002,G002,S004,2025-05-14,2025-05-14,5000000,450000,0,545000,5995000,paid,Cash
+INV003,BK003,G004,S004,2025-05-25,2025-05-25,52500000,5600000,1000000,7210000,64310000,pending,Bank Transfer

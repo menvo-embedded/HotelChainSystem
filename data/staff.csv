@@ -1,0 +1,7 @@
+id,role,first_name,last_name,username,password,dob,gender,phone,email,salary,shift,hotel_id,hire_date
+S001,Manager,Hoang,Van Quan,admin,admin123,10/01/1980,nam,0901111111,quan.hoang@luxestay.vn,25000000,Full,H001,2020-01-01
+S002,Receptionist,Nguyen,Thi Mai,mai.nv,pass456,05/05/1995,nu,0912222222,mai.nguyen@luxestay.vn,9000000,Morning,H001,2021-03-15
+S003,Housekeeping,Tran,Van Binh,binh.tv,pass789,20/08/1993,nam,0923333333,binh.tran@luxestay.vn,7500000,Morning,H001,2022-06-01
+S004,Accountant,Le,Thi Hoa,hoa.lt,pass321,12/12/1988,nu,0934444444,hoa.le@luxestay.vn,13000000,Full,H001,2021-09-10
+S005,Manager,Pham,Duc Anh,pda,manager2,15/03/1978,nam,0945555555,anh.pham@luxestay.vn,28000000,Full,H002,2019-05-01
+S006,Receptionist,Vo,Thi Thanh,thanh.vt,pass654,08/07/1997,nu,0956666666,thanh.vo@luxestay.vn,9000000,Evening,H002,2023-01-10

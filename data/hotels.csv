@@ -1,0 +1,4 @@
+id,name,type,rating,address,phone,email,branch_count
+H001,LuxeStay Hanoi,Luxury,5,15 Tran Phu - Hoan Kiem - Ha Noi,024-3825-4321,hanoi@luxestay.vn,1
+H002,LuxeStay Saigon,Luxury,5,88 Dong Khoi - Quan 1 - TP.HCM,028-3829-9999,saigon@luxestay.vn,1
+H003,BoutiqueStay Da Nang,Boutique,4,12 Bach Dang - Hai Chau - Da Nang,0236-3825-111,danang@luxestay.vn,1

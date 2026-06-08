@@ -1,0 +1,7 @@
+id,type,first_name,last_name,cccd,dob,gender,phone,email,address,nationality,loyalty_points,loyalty_tier,vip_butler,created_at
+G001,VIP,Nguyen,Minh Tuan,001234567890,15/03/1985,nam,0901234567,tuan.nguyen@gmail.com,45 Ly Thuong Kiet - HN,Vietnamese,15420,Platinum,Butler01,2022-01-10
+G002,Loyalty,Tran,Thi Lan,002345678901,22/07/1990,nu,0912345678,lan.tran@gmail.com,12 Nguyen Hue - HCM,Vietnamese,4320,Gold,,2022-05-15
+G003,Regular,Le,Van Duc,003456789012,05/11/1988,nam,0923456789,duc.le@yahoo.com,8 Tran Phu - DN,Vietnamese,0,Standard,,2023-02-20
+G004,VIP,James,Wilson,PASSPORT-US-12345,10/06/1975,nam,+1-555-9876,james.wilson@corp.com,New York - USA,American,28900,Diamond,Butler02,2021-11-05
+G005,Loyalty,Chen,Wei,PASSPORT-CN-67890,30/09/1992,nu,+86-138-9876,chen.wei@email.com,Shanghai - China,Chinese,7650,Gold,,2023-01-18
+G006,Regular,Pham,Thu Huong,004567890123,18/04/1995,nu,0934567890,huong.pham@gmail.com,22 Phan Chu Trinh - HN,Vietnamese,0,Standard,,2023-08-01

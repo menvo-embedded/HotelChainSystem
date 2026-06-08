@@ -1,0 +1,12 @@
+id,hotel_id,name,type,floor,capacity,price_per_night,status,amenities,area_m2
+R001,H001,101 - Standard Queen,Standard,1,2,1200000,available,"WiFi,TV,AC,Minibar",28
+R002,H001,102 - Standard Twin,Standard,1,2,1100000,available,"WiFi,TV,AC",28
+R003,H001,201 - Deluxe King,Deluxe,2,2,2500000,occupied,"WiFi,TV,AC,Minibar,Bathtub,City view",42
+R004,H001,202 - Deluxe Suite,Deluxe,2,3,3800000,available,"WiFi,TV,AC,Minibar,Jacuzzi,Balcony",65
+R005,H001,301 - Junior Suite,Suite,3,4,5500000,occupied,"WiFi,TV,AC,Minibar,Lounge,Panorama",85
+R006,H001,302 - Presidential Suite,Suite,3,6,12000000,maintenance,"WiFi,TV,AC,Minibar,Kitchen,Butler",150
+R007,H002,A101 - Superior,Standard,1,2,1500000,available,"WiFi,TV,AC,City view",32
+R008,H002,A201 - Deluxe River,Deluxe,2,2,3200000,available,"WiFi,TV,AC,Minibar,River view,Bathtub",48
+R009,H002,A301 - Executive Suite,Suite,3,4,7500000,occupied,"WiFi,TV,AC,Minibar,Lounge,River view",95
+R010,H003,B101 - Ocean View,Standard,1,2,1800000,available,"WiFi,TV,AC,Ocean view",35
+R011,H003,B201 - Boutique Deluxe,Deluxe,2,2,2800000,available,"WiFi,TV,AC,Minibar,Sea view",45

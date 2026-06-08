@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeStay — Đặt phòng trực tuyến</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+/* ═══════════════════════════════════════════════════
+   LUXESTAY CUSTOMER PORTAL — 5-STAR HOTEL UI REDESIGN
+   Scope: UI/UX refresh only. Core booking/business logic remains unchanged.
+═══════════════════════════════════════════════════ */
+:root{
+  --gold:#b9935a;
+  --gold-lt:#e7c78b;
+  --gold-dk:#866036;
+
+  --ink:#15201b;
+  --ink-2:#26342e;
+  --forest:#0e2723;
+  --forest-2:#12342e;
+
+  --cream:#f8f2e8;
+  --cream-2:#efe3d0;
+  --paper:#fffaf2;
+  --paper-2:#f4eadc;
+
+  --dark:#0e1715;
+  --dark-2:#15211e;
+  --dark-3:#1f2f2b;
+  --dark-4:#2a3a35;
+
+  --text:#1f2a25;
+  --text-2:#746957;
+  --text-3:#a99b85;
+  --text-light:#fffaf1;
+
+  --glass:rgba(255,250,242,.12);
+  --glass-h:rgba(255,250,242,.2);
+  --border:rgba(185,147,90,.22);
+  --border-s:rgba(185,147,90,.42);
+
+  --green:#0f9f6e;
+  --red:#d94d4d;
+  --blue:#3b82f6;
+  --amber:#e2a547;
+
+  --r-sm:8px;
+  --r-md:14px;
+  --r-lg:22px;
+  --r-xl:32px;
+  --r-full:999px;
+
+  --shadow:0 18px 60px rgba(20,25,22,.16);
+  --shadow-soft:0 10px 30px rgba(20,25,22,.10);
+  --shadow-gold:0 18px 50px rgba(185,147,90,.24);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:14px}
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(185,147,90,.12),transparent 32rem),
+    linear-gradient(180deg,var(--cream),#fbf7ef 45%,var(--paper));
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,select,textarea{font-family:inherit;outline:none}
+::selection{background:rgba(185,147,90,.25)}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,.03)}
+::-webkit-scrollbar-thumb{background:rgba(185,147,90,.65);border-radius:99px}
+
+/* ── Utilities ── */
+.hidden{display:none!important}
+.flex{display:flex}.flex-center{display:flex;align-items:center;justify-content:center}
+.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+.text-gold{color:var(--gold)}.text-muted{color:var(--text-2)}
+.text-sm{font-size:.8rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+
+/* ── Screen manager ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ═══════════════════════════════════════════════
+   HEADER / NAV
+═══════════════════════════════════════════════ */
+.portal-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:74px;padding:0 clamp(18px,4vw,54px);
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,250,242,.82);
+  border-bottom:1px solid rgba(185,147,90,.18);
+  backdrop-filter:blur(22px);
+  box-shadow:0 8px 28px rgba(20,25,22,.06);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-logo-gem{
+  width:38px;height:38px;border-radius:13px;
+  background:linear-gradient(145deg,var(--gold-lt),var(--gold-dk));
+  color:#1a1309;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(185,147,90,.26);
+}
+.nav-logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:800;letter-spacing:.07em;
+  color:var(--forest);
+}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-link{
+  font-size:.82rem;font-weight:700;color:rgba(21,32,27,.72);
+  cursor:pointer;transition:.2s;letter-spacing:.02em;
+}
+.nav-link:hover{color:var(--gold-dk)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-nav-login,.btn-nav-signup{
+  padding:10px 18px;border-radius:var(--r-full);font-size:.78rem;font-weight:800;transition:.2s;
+}
+.btn-nav-login{
+  border:1px solid rgba(185,147,90,.38);color:var(--forest);
+  background:rgba(255,255,255,.52);
+}
+.btn-nav-login:hover{border-color:var(--gold);color:var(--gold-dk);transform:translateY(-1px)}
+.btn-nav-signup{
+  background:linear-gradient(135deg,var(--forest),var(--forest-2));
+  color:#fff7e8;box-shadow:0 12px 26px rgba(14,39,35,.18);
+}
+.btn-nav-signup:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(14,39,35,.26)}
+.nav-user{
+  display:flex;align-items:center;gap:10px;padding:7px 14px;
+  background:rgba(255,255,255,.66);border:1px solid rgba(185,147,90,.28);
+  border-radius:var(--r-full);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.05);
+}
+.nav-user-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold-dk));
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.76rem;color:#181009;
+}
+.nav-user-name{font-size:.82rem;font-weight:800;color:var(--forest)}
+.nav-user-badge{font-size:.65rem;padding:3px 8px;border-radius:var(--r-full);background:rgba(185,147,90,.14);color:var(--gold-dk);font-weight:800}
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION — 5 STAR HOTEL FEEL
+═══════════════════════════════════════════════ */
+#screen-home{padding-top:74px}
+.hero{
+  position:relative;min-height:calc(100vh - 74px);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:56px clamp(18px,4vw,64px);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(10,18,16,.82),rgba(10,18,16,.48) 48%,rgba(10,18,16,.12)),
+    linear-gradient(180deg,rgba(10,18,16,.05),rgba(10,18,16,.72)),
+    url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2200&q=86') center/cover no-repeat;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:auto 0 0;height:34%;
+  background:linear-gradient(180deg,transparent,var(--cream));
+}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.18}
+.hero-orb-1{width:520px;height:520px;background:var(--gold);top:8%;right:-120px}
+.hero-orb-2{width:380px;height:380px;background:#fff3d3;bottom:10%;left:-120px}
+.hero-content{
+  position:relative;z-index:1;width:min(1180px,100%);
+  display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:44px;align-items:center;
+  text-align:left;max-width:none;padding:0;
+}
+.hero-content::before{
+  content:"LUXESTAY COLLECTION";
+  position:absolute;left:0;top:-46px;
+  font-size:.72rem;letter-spacing:.38em;font-weight:900;color:rgba(255,250,242,.62);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border:1px solid rgba(231,199,139,.55);
+  border-radius:var(--r-full);font-size:.75rem;font-weight:800;color:#f9e4b8;
+  margin-bottom:18px;background:rgba(255,250,242,.12);backdrop-filter:blur(12px);
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,7vw,6.4rem);
+  font-weight:800;line-height:.93;letter-spacing:-.055em;
+  max-width:760px;margin-bottom:22px;color:#fffaf1;
+  text-shadow:0 16px 52px rgba(0,0,0,.42);
+}
+.hero-title span{
+  color:var(--gold-lt);
+  background:linear-gradient(135deg,#fff3c8,var(--gold-lt) 45%,#b9935a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-subtitle{
+  font-size:1.05rem;color:rgba(255,250,242,.80);
+  max-width:570px;margin:0 0 34px;line-height:1.9;
+}
+.hero-actions{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap}
+.btn-hero-primary,.btn-hero-ghost{
+  padding:15px 28px;border-radius:var(--r-full);font-size:.88rem;font-weight:900;transition:.22s;letter-spacing:.02em;
+}
+.btn-hero-primary{
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold-dk));
+  color:#17110b;box-shadow:0 16px 42px rgba(185,147,90,.38);
+}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 22px 58px rgba(185,147,90,.48)}
+.btn-hero-ghost{
+  border:1px solid rgba(255,250,242,.44);color:#fffaf1;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);
+}
+.btn-hero-ghost:hover{border-color:var(--gold-lt);color:var(--gold-lt);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:24px;margin-top:34px;flex-wrap:wrap}
+.hero-stat{color:#fffaf1}
+.hero-stat strong{display:block;font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--gold-lt)}
+.hero-stat span{font-size:.76rem;color:rgba(255,250,242,.68);font-weight:700}
+
+/* ── Quick search bar / booking panel ── */
+.search-bar{
+  z-index:2;margin:0;
+  background:rgba(255,250,242,.94);border:1px solid rgba(255,255,255,.62);
+  border-radius:30px;padding:24px;
+  display:grid;grid-template-columns:1fr;gap:14px;align-items:stretch;
+  backdrop-filter:blur(18px);max-width:430px;width:100%;
+  box-shadow:0 30px 90px rgba(0,0,0,.28);
+}
+.search-bar::before{
+  content:"CHECK AVAILABILITY";
+  display:block;font-size:.72rem;letter-spacing:.22em;font-weight:900;color:var(--gold-dk);margin-bottom:4px;
+}
+.sb-group{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.sb-label{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--text-2)}
+.sb-input,.sb-select{
+  width:100%;background:#fff;border:1px solid rgba(185,147,90,.24);
+  color:var(--forest);font-size:.92rem;font-weight:750;padding:13px 14px;border-radius:16px;
+  transition:.18s;
+}
+.sb-input:focus,.sb-select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(185,147,90,.12)}
+.sb-input::placeholder{color:var(--text-3)}
+.sb-select option{background:#fff;color:var(--text)}
+.sb-divider{display:none}
+.btn-search{
+  margin-top:4px;padding:15px 24px;border-radius:18px;
+  background:linear-gradient(135deg,var(--forest),var(--forest-2));
+  color:#fff7e8;font-weight:900;font-size:.88rem;white-space:nowrap;transition:.2s;
+  box-shadow:0 14px 28px rgba(14,39,35,.22);
+}
+.btn-search:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(14,39,35,.30)}
+
+/* ── Promo badges ── */
+.promo-strip{
+  background:var(--forest);border-top:1px solid rgba(231,199,139,.16);border-bottom:1px solid rgba(231,199,139,.16);
+  padding:14px 0;overflow:hidden;
+}
+.promo-track{display:flex;gap:58px;animation:scrollPromo 30s linear infinite;white-space:nowrap}
+@keyframes scrollPromo{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.promo-item{display:flex;align-items:center;gap:10px;font-size:.82rem;color:rgba(255,250,242,.75);flex-shrink:0;font-weight:700}
+.promo-item i{color:var(--gold-lt)}
+
+/* ── Luxury Experience section injected after promo ── */
+.luxury-story{
+  padding:72px clamp(18px,4vw,64px);
+  background:linear-gradient(180deg,var(--cream),var(--paper));
+}
+.luxury-story-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:42px;align-items:center}
+.story-kicker{font-size:.74rem;letter-spacing:.24em;font-weight:900;color:var(--gold-dk);margin-bottom:12px}
+.story-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.8rem);line-height:1.02;color:var(--forest);letter-spacing:-.035em;margin-bottom:18px}
+.story-desc{color:var(--text-2);line-height:1.9;font-size:.98rem;max-width:560px}
+.story-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.story-card{
+  min-height:220px;border-radius:26px;overflow:hidden;position:relative;
+  background:center/cover no-repeat;box-shadow:var(--shadow-soft);
+}
+.story-card:nth-child(1){background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.62)),url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=82')}
+.story-card:nth-child(2){background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.62)),url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=82')}
+.story-card:nth-child(3){background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.62)),url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=82')}
+.story-card span{position:absolute;left:18px;right:18px;bottom:18px;color:#fff;font-weight:900;font-size:.88rem}
+
+/* ═══════════════════════════════════════════════
+   MAIN PORTAL CONTENT
+═══════════════════════════════════════════════ */
+.portal-wrap{padding-top:74px;background:linear-gradient(180deg,#f8f2e8,#fffaf2)}
+.section{padding:62px clamp(18px,4vw,64px);max-width:1280px;margin:0 auto;width:100%}
+.section-header{margin-bottom:30px}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.035em;margin-bottom:8px;color:var(--forest);
+}
+.section-sub{color:var(--text-2);font-size:.94rem;line-height:1.6}
+.divider-gold{width:58px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin-top:14px}
+
+/* ── Filter Bar ── */
+.filter-bar{
+  position:sticky;top:86px;z-index:50;
+  background:rgba(255,250,242,.92);border:1px solid rgba(185,147,90,.20);
+  border-radius:26px;padding:16px 18px;
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin-bottom:30px;box-shadow:0 16px 44px rgba(20,25,22,.08);backdrop-filter:blur(16px);
+}
+.filter-bar-title{font-size:.76rem;font-weight:900;color:var(--gold-dk);margin-right:2px;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
+.filter-chip{
+  padding:9px 14px;border-radius:var(--r-full);
+  border:1px solid rgba(185,147,90,.22);background:#fff;
+  color:var(--text-2);font-size:.78rem;font-weight:800;
+  cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.filter-chip:hover{border-color:var(--gold);color:var(--gold-dk);transform:translateY(-1px)}
+.filter-chip.active{background:var(--forest);border-color:var(--forest);color:#fff7e8}
+.filter-select-c{
+  padding:9px 34px 9px 13px;border-radius:var(--r-full);
+  border:1px solid rgba(185,147,90,.22);background:#fff;
+  color:var(--text-2);font-size:.78rem;font-weight:800;cursor:pointer;
+  -webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23866036' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  appearance:none;
+  background-repeat:no-repeat;background-position:right 12px center;background-size:13px;
+  transition:.15s;
+}
+.filter-select-c option{background:#fff;color:var(--text)}
+.filter-select-c:focus{border-color:var(--gold);color:var(--forest);box-shadow:0 0 0 4px rgba(185,147,90,.12)}
+.filter-range{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text-2);font-weight:800}
+.filter-range input[type=range]{accent-color:var(--gold);width:112px}
+.result-count{margin-left:auto;font-size:.78rem;color:var(--text-2);white-space:nowrap;font-weight:900}
+
+/* ── Room Cards ── */
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.room-card-c{
+  background:#fff;border:1px solid rgba(185,147,90,.16);
+  border-radius:30px;overflow:hidden;transition:.25s;cursor:pointer;
+  box-shadow:0 14px 34px rgba(20,25,22,.08);
+}
+.room-card-c:hover{transform:translateY(-6px);border-color:rgba(185,147,90,.42);box-shadow:0 24px 64px rgba(20,25,22,.14)}
+.room-card-c.is-disabled{cursor:not-allowed;opacity:.86}
+.room-card-img{
+  height:228px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--forest),var(--dark-4));
+  display:flex;align-items:center;justify-content:center;
+}
+.room-photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease;filter:saturate(1.03) contrast(1.02)}
+.room-card-c:hover .room-photo{transform:scale(1.055)}
+.room-card-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.62))}
+.room-card-img-icon{font-size:3rem;opacity:.28;color:var(--gold-lt);position:absolute;z-index:1}
+.room-card-img-badge{position:absolute;top:14px;left:14px;z-index:2}
+.room-card-img-price{
+  position:absolute;bottom:14px;right:14px;z-index:2;
+  background:rgba(255,250,242,.93);border:1px solid rgba(255,255,255,.7);
+  border-radius:18px;padding:9px 13px;
+  font-size:1.02rem;font-weight:950;color:var(--forest);
+  backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(0,0,0,.18);
+}
+.room-card-price-sub{font-size:.64rem;font-weight:750;color:var(--text-2)}
+.room-card-body{padding:18px}
+.room-card-hotel{font-size:.68rem;color:var(--gold-dk);font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.room-card-name{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:800;color:var(--forest);margin-bottom:9px;line-height:1.18}
+.room-card-meta{display:flex;gap:12px;font-size:.76rem;color:var(--text-2);margin-bottom:12px;flex-wrap:wrap;font-weight:700}
+.room-card-meta span{display:flex;align-items:center;gap:5px}
+.room-card-amenities{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.amen-tag{font-size:.66rem;padding:4px 9px;background:var(--paper-2);border:1px solid rgba(185,147,90,.16);border-radius:var(--r-full);color:var(--text-2);font-weight:800}
+.room-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.room-status-c{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800}
+.status-dot-c{width:8px;height:8px;border-radius:50%}
+.status-dot-c.available{background:var(--green);box-shadow:0 0 8px var(--green)}
+.status-dot-c.occupied{background:var(--red)}
+.status-dot-c.maintenance{background:var(--amber)}
+.status-dot-c.reserved{background:var(--blue)}
+.btn-book-now{
+  padding:10px 16px;border-radius:var(--r-full);
+  background:linear-gradient(135deg,var(--forest),var(--forest-2));
+  color:#fff7e8;font-size:.78rem;font-weight:900;transition:.15s;white-space:nowrap;
+}
+.btn-book-now:hover{transform:translateY(-1px)}
+.btn-book-now:disabled{opacity:.42;cursor:not-allowed;transform:none;background:#999}
+
+/* ── Services Section ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.service-card-c{
+  background:#fff;border:1px solid rgba(185,147,90,.16);
+  border-radius:26px;padding:24px;text-align:left;
+  transition:.2s;cursor:default;box-shadow:0 12px 30px rgba(20,25,22,.06);
+}
+.service-card-c:hover{border-color:rgba(185,147,90,.42);transform:translateY(-3px);box-shadow:var(--shadow-soft)}
+.svc-icon-c{width:54px;height:54px;border-radius:18px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin:0 0 14px}
+.svc-name-c{font-weight:900;font-size:.95rem;margin-bottom:6px;color:var(--forest)}
+.svc-desc-c{font-size:.78rem;color:var(--text-2);line-height:1.65;margin-bottom:10px}
+.svc-price-c{font-size:.9rem;font-weight:900;color:var(--gold-dk)}
+
+/* ── Hotel Branches ── */
+.hotel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.hotel-card-c{
+  background:#fff;border:1px solid rgba(185,147,90,.16);
+  border-radius:28px;padding:22px;
+  display:flex;gap:15px;align-items:flex-start;
+  transition:.2s;cursor:pointer;box-shadow:0 12px 34px rgba(20,25,22,.06);
+}
+.hotel-card-c:hover{border-color:rgba(185,147,90,.42);box-shadow:var(--shadow-soft);transform:translateY(-3px)}
+.hotel-icon-c{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,rgba(185,147,90,.16),rgba(185,147,90,.05));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--gold-dk);flex-shrink:0}
+.hotel-info-c h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;margin-bottom:4px;color:var(--forest)}
+.hotel-info-c .addr{font-size:.78rem;color:var(--text-2);margin-bottom:8px;line-height:1.5}
+.hotel-avail{font-size:.72rem;color:var(--green);font-weight:900;display:flex;align-items:center;gap:5px}
+
+/* ═══════════════════════════════════════════════
+   AUTH SCREENS
+═══════════════════════════════════════════════ */
+.auth-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(120deg,rgba(14,39,35,.88),rgba(14,39,35,.52)),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=86') center/cover no-repeat;
+  position:relative;overflow:hidden;padding:95px 20px 40px;
+}
+.auth-bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12}
+.auth-bg-orb-1{width:420px;height:420px;background:var(--gold);top:-100px;right:-100px}
+.auth-bg-orb-2{width:320px;height:320px;background:#fff7d9;bottom:-60px;left:-80px}
+.auth-card{
+  position:relative;z-index:1;width:100%;max-width:460px;
+  background:rgba(255,250,242,.95);border:1px solid rgba(255,255,255,.55);
+  border-radius:32px;padding:34px;
+  box-shadow:0 30px 90px rgba(0,0,0,.26);animation:fadeUp .4s ease;
+  backdrop-filter:blur(18px);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.auth-logo .gem{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--gold-lt),var(--gold-dk));display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#000}
+.auth-title{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;color:var(--forest)}
+.auth-sub{font-size:.84rem;color:var(--text-2);margin-bottom:24px;line-height:1.55}
+.auth-tabs{display:flex;gap:4px;background:var(--paper-2);border-radius:18px;padding:4px;margin-bottom:24px}
+.auth-tab{flex:1;padding:10px;border-radius:14px;font-size:.82rem;font-weight:900;color:var(--text-2);background:none;transition:.15s;text-align:center}
+.auth-tab.active{background:#fff;color:var(--forest);box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.auth-form{display:flex;flex-direction:column;gap:14px}
+.auth-fg{display:flex;flex-direction:column;gap:6px}
+.auth-fg.half-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth-label{font-size:.75rem;font-weight:850;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.auth-label .req{color:var(--gold-dk)}
+.auth-input,.auth-select{
+  padding:12px 14px;background:#fff;
+  border:1px solid rgba(185,147,90,.22);border-radius:16px;
+  color:var(--forest);font-size:.88rem;transition:.18s;width:100%;
+}
+.auth-input:focus,.auth-select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(185,147,90,.12)}
+.auth-input::placeholder{color:var(--text-3)}
+.auth-select option{background:#fff}
+.pw-wrap{position:relative}
+.pw-wrap .auth-input{padding-right:42px}
+.pw-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;color:var(--text-2);font-size:.85rem}
+.pw-eye:hover{color:var(--gold-dk)}
+.auth-hint{font-size:.72rem;color:var(--text-3);margin-top:2px}
+.auth-error{display:flex;align-items:center;gap:7px;padding:10px 12px;background:rgba(217,77,77,.10);border:1px solid rgba(217,77,77,.25);border-radius:16px;color:var(--red);font-size:.8rem}
+.auth-success{display:flex;align-items:center;gap:7px;padding:10px 12px;background:rgba(15,159,110,.1);border:1px solid rgba(15,159,110,.25);border-radius:16px;color:var(--green);font-size:.8rem}
+.btn-auth{
+  padding:13px;border-radius:17px;font-size:.9rem;font-weight:950;
+  background:linear-gradient(135deg,var(--forest),var(--forest-2));
+  color:#fff7e8;transition:.15s;letter-spacing:.2px;margin-top:4px;
+}
+.btn-auth:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(14,39,35,.20)}
+.auth-switch{text-align:center;font-size:.8rem;color:var(--text-2);margin-top:14px}
+.auth-switch a{color:var(--gold-dk);font-weight:900;cursor:pointer}
+.auth-switch a:hover{text-decoration:underline}
+
+/* ── Security Quiz ── */
+.quiz-wrap{background:var(--paper-2);border:1px solid rgba(185,147,90,.22);border-radius:22px;padding:20px;margin-bottom:16px}
+.quiz-header{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-weight:900;font-size:.88rem;color:var(--gold-dk)}
+.quiz-progress{display:flex;gap:6px;margin-bottom:16px}
+.quiz-dot{width:24px;height:4px;border-radius:2px;background:#ddcfbb}
+.quiz-dot.done{background:var(--gold)}
+.quiz-dot.current{background:var(--gold-lt);animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.quiz-q{font-size:.88rem;font-weight:850;margin-bottom:10px;color:var(--forest)}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{
+  padding:10px 13px;border-radius:16px;border:1px solid rgba(185,147,90,.22);
+  background:#fff;color:var(--text-2);font-size:.83rem;text-align:left;
+  transition:.15s;cursor:pointer;font-weight:800;
+}
+.quiz-opt:hover{border-color:var(--gold);color:var(--forest);background:#fffaf2}
+.quiz-opt.selected{border-color:var(--gold);background:rgba(185,147,90,.12);color:var(--gold-dk)}
+.quiz-opt.correct{border-color:var(--green);background:rgba(15,159,110,.12);color:var(--green)}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(217,77,77,.1);color:var(--red)}
+
+/* ═══════════════════════════════════════════════
+   BOOKING MODAL / DRAWER
+═══════════════════════════════════════════════ */
+.booking-overlay{
+  position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.58);
+  backdrop-filter:blur(8px);display:flex;align-items:flex-end;
+  animation:fadeIn .2s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.booking-overlay.hidden{display:none}
+.booking-drawer{
+  width:100%;max-height:92vh;overflow-y:auto;
+  background:var(--paper);border-top:1px solid rgba(185,147,90,.32);
+  border-radius:30px 30px 0 0;
+  padding:28px;animation:slideUp .3s cubic-bezier(.4,0,.2,1);
+  color:var(--text);
+}
+@media(min-width:768px){
+  .booking-overlay{align-items:center;justify-content:center}
+  .booking-drawer{max-width:760px;border-radius:32px;border:1px solid rgba(255,255,255,.55);max-height:88vh;box-shadow:0 34px 110px rgba(0,0,0,.30)}
+}
+@keyframes slideUp{from{transform:translateY(42px);opacity:0}to{transform:translateY(0);opacity:1}}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.drawer-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;color:var(--forest)}
+.drawer-close{width:34px;height:34px;border-radius:12px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.9rem;transition:.15s}
+.drawer-close:hover{color:var(--red);background:rgba(217,77,77,.1)}
+
+.booking-steps{display:flex;gap:6px;margin-bottom:24px;background:var(--paper-2);border-radius:20px;padding:5px}
+.bk-step{flex:1;padding:9px 6px;border-radius:16px;text-align:center;font-size:.72rem;font-weight:900;color:var(--text-2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:.15s}
+.bk-step.active{background:#fff;color:var(--gold-dk);box-shadow:0 8px 20px rgba(0,0,0,.05)}
+.bk-step.done{background:rgba(15,159,110,.1);color:var(--green)}
+.bk-step-num{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+
+.bk-section-title{font-size:.75rem;font-weight:950;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dk);margin-bottom:10px}
+.bk-room-summary{background:#fff;border:1px solid rgba(185,147,90,.18);border-radius:22px;padding:14px;margin-bottom:16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 26px rgba(20,25,22,.06)}
+.bk-room-icon{width:44px;height:44px;border-radius:16px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--gold-dk);flex-shrink:0}
+.bk-room-info h4{font-size:.96rem;font-weight:900;margin-bottom:2px;color:var(--forest)}
+.bk-room-info p{font-size:.76rem;color:var(--text-2)}
+.bk-room-price{margin-left:auto;text-align:right;flex-shrink:0}
+.bk-room-price strong{font-size:1rem;color:var(--gold-dk);display:block}
+.bk-room-price span{font-size:.7rem;color:var(--text-2)}
+
+.date-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.dt-group{display:flex;flex-direction:column;gap:6px}
+.dt-label{font-size:.75rem;font-weight:850;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.dt-input{padding:11px 12px;background:#fff;border:1px solid rgba(185,147,90,.22);border-radius:16px;color:var(--forest);font-size:.86rem;width:100%}
+.dt-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(185,147,90,.12)}
+.dt-input::-webkit-calendar-picker-indicator{filter:sepia(.6) saturate(2) hue-rotate(5deg)}
+.nights-display{text-align:center;padding:11px;background:rgba(185,147,90,.10);border:1px solid rgba(185,147,90,.20);border-radius:16px;font-size:.84rem;color:var(--gold-dk);font-weight:900;margin-bottom:16px}
+
+.svc-picker{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.svc-pick-item{display:flex;align-items:center;gap:11px;padding:12px;background:#fff;border:1px solid rgba(185,147,90,.18);border-radius:18px;cursor:pointer;transition:.15s}
+.svc-pick-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+.svc-pick-item.selected{border-color:var(--gold);background:rgba(185,147,90,.08)}
+.svc-pick-icon{font-size:1.12rem;width:24px;text-align:center;flex-shrink:0}
+.svc-pick-info{flex:1;min-width:0}
+.svc-pick-name{font-size:.85rem;font-weight:900;color:var(--forest)}
+.svc-pick-desc{font-size:.72rem;color:var(--text-2);line-height:1.45}
+.svc-pick-price{font-size:.82rem;font-weight:950;color:var(--gold-dk);flex-shrink:0}
+.svc-pick-check{width:20px;height:20px;border-radius:7px;border:1.5px solid rgba(185,147,90,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.svc-pick-item.selected .svc-pick-check{background:var(--gold);border-color:var(--gold);color:#000}
+
+.price-breakdown{background:#fff;border:1px solid rgba(185,147,90,.28);border-radius:20px;padding:15px;margin-bottom:16px;box-shadow:0 10px 26px rgba(20,25,22,.05)}
+.pb-row{display:flex;justify-content:space-between;gap:16px;font-size:.84rem;padding:7px 0;border-bottom:1px solid rgba(185,147,90,.14)}
+.pb-row:last-child{border-bottom:none;font-size:1rem;font-weight:950;padding-top:12px;color:var(--gold-dk)}
+.pb-row.discount{color:var(--green);font-weight:850}
+
+.btn-bk-primary{width:100%;padding:14px;border-radius:18px;background:linear-gradient(135deg,var(--forest),var(--forest-2));color:#fff7e8;font-size:.9rem;font-weight:950;transition:.15s;margin-top:4px}
+.btn-bk-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(14,39,35,.20)}
+.btn-bk-ghost{width:100%;padding:12px;border-radius:18px;border:1px solid rgba(185,147,90,.22);background:#fff;color:var(--text-2);font-size:.88rem;font-weight:900;margin-top:8px;transition:.15s}
+.btn-bk-ghost:hover{border-color:var(--gold);color:var(--gold-dk)}
+
+/* ── Booking Success ── */
+.success-screen{text-align:center;padding:20px 0}
+.success-icon{width:74px;height:74px;border-radius:50%;background:rgba(15,159,110,.12);border:2px solid rgba(15,159,110,.3);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--green);margin:0 auto 16px;animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.success-code{font-size:1.55rem;font-weight:950;color:var(--gold-dk);font-family:monospace;letter-spacing:2px;margin:8px 0}
+.success-details{background:#fff;border-radius:18px;padding:14px;text-align:left;margin-top:14px;border:1px solid rgba(185,147,90,.16)}
+.sd-row{display:flex;justify-content:space-between;gap:14px;font-size:.83rem;padding:6px 0;border-bottom:1px solid rgba(185,147,90,.14)}
+.sd-row:last-child{border:none}
+
+/* ── Badges ── */
+.badge-c{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:var(--r-full);font-size:.68rem;font-weight:950;backdrop-filter:blur(10px)}
+.badge-avail{background:rgba(15,159,110,.14);color:#04764f;border:1px solid rgba(15,159,110,.24)}
+.badge-occup{background:rgba(217,77,77,.14);color:#b83131;border:1px solid rgba(217,77,77,.24)}
+.badge-maint{background:rgba(226,165,71,.18);color:#9c6b12;border:1px solid rgba(226,165,71,.26)}
+.badge-reserved{background:rgba(59,130,246,.16);color:#1d5fd0;border:1px solid rgba(59,130,246,.24)}
+.badge-luxury{background:linear-gradient(135deg,rgba(185,147,90,.20),rgba(185,147,90,.08));color:var(--gold-dk);border:1px solid rgba(185,147,90,.28)}
+.badge-vip-c{background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(59,130,246,.1));color:#6d45c9;border:1px solid rgba(139,92,246,.25)}
+
+/* ── Toast ── */
+#toast-c{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast-c{display:flex;align-items:center;gap:10px;padding:13px 16px;background:rgba(255,250,242,.96);border:1px solid rgba(185,147,90,.32);border-radius:20px;box-shadow:var(--shadow);animation:slideInRight .3s ease;pointer-events:all;min-width:270px;font-size:.83rem;color:var(--text)}
+@keyframes slideInRight{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+.toast-c.out{animation:slideOutRight .25s ease forwards}
+@keyframes slideOutRight{to{opacity:0;transform:translateX(22px)}}
+
+/* ── My Bookings ── */
+.mybk-item{background:#fff;border:1px solid rgba(185,147,90,.16);border-radius:22px;padding:17px 20px;margin-bottom:12px;transition:.2s;box-shadow:0 10px 26px rgba(20,25,22,.05)}
+.mybk-item:hover{border-color:rgba(185,147,90,.38);transform:translateY(-2px)}
+.mybk-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.mybk-id{font-family:monospace;font-size:.88rem;font-weight:950;color:var(--gold-dk)}
+.mybk-meta{display:flex;gap:16px;font-size:.78rem;color:var(--text-2);flex-wrap:wrap;font-weight:750}
+.mybk-meta span{display:flex;align-items:center;gap:5px}
+.mybk-total{font-size:1.04rem;font-weight:950;color:var(--gold-dk)}
+
+/* ── Responsive ── */
+@media(max-width:980px){
+  .hero-content{grid-template-columns:1fr;gap:30px;text-align:left}
+  .search-bar{max-width:100%}
+  .luxury-story-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  #screen-home,.portal-wrap{padding-top:68px}
+  .portal-nav{height:68px;padding:0 16px}
+  .nav-links{display:none}
+  .nav-logo-text{font-size:1.08rem}
+  .btn-nav-login,.btn-nav-signup{padding:8px 12px}
+  .hero{min-height:auto;padding:70px 18px 46px}
+  .hero-content::before{display:none}
+  .hero-title{font-size:2.85rem}
+  .hero-actions{flex-direction:column}
+  .btn-hero-primary,.btn-hero-ghost{width:100%;text-align:center}
+  .hero-stats{gap:16px}
+  .search-bar{border-radius:24px;padding:18px}
+  .story-cards{grid-template-columns:1fr}
+  .story-card{min-height:180px}
+  .section{padding:42px 16px}
+  .rooms-grid{grid-template-columns:1fr}
+  .filter-bar{top:76px;gap:8px;border-radius:22px}
+  .filter-range{width:100%}
+  .filter-range input[type=range]{flex:1}
+  .date-time-grid{grid-template-columns:1fr}
+  .auth-fg.half-2{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="portal-nav" id="main-nav">
+  <div class="nav-logo" onclick="goHome()">
+    <div class="nav-logo-gem"><i class="fa-solid fa-gem"></i></div>
+    <div class="nav-logo-text">LUXESTAY</div>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="scrollToSection('hotels-section')"><i class="fa-solid fa-hotel fa-xs"></i> Chi nhánh</span>
+    <span class="nav-link" onclick="scrollToSection('rooms-section')"><i class="fa-solid fa-door-open fa-xs"></i> Phòng</span>
+    <span class="nav-link" onclick="scrollToSection('services-section')"><i class="fa-solid fa-concierge-bell fa-xs"></i> Dịch vụ</span>
+    <span class="nav-link" onclick="scrollToSection('offers-section')"><i class="fa-solid fa-tag fa-xs"></i> Ưu đãi</span>
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <button class="btn-nav-login" onclick="showAuth('login')">Đăng nhập</button>
+    <button class="btn-nav-signup" onclick="showAuth('register')">Đăng ký</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: HOME
+═══════════════════════════════════════ -->
+<div class="screen active" id="screen-home">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fa-solid fa-crown"></i> Chuỗi khách sạn 5 sao</div>
+      <h1 class="hero-title">Nơi mỗi kỳ nghỉ<br><span>trở thành di sản</span></h1>
+      <p class="hero-subtitle">Khám phá bộ sưu tập phòng nghỉ tinh tế, dịch vụ cá nhân hoá và trải nghiệm lưu trú chuẩn khách sạn 5 sao tại LuxeStay.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="showPortal()"><i class="fa-solid fa-calendar-check"></i>&nbsp; Kiểm tra phòng trống</button>
+        <button class="btn-hero-ghost" onclick="scrollToSection('hotels-section')"><i class="fa-solid fa-hotel"></i>&nbsp; Khám phá chi nhánh</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>03</strong><span>Chi nhánh cao cấp</span></div>
+        <div class="hero-stat"><strong>24/7</strong><span>Hỗ trợ đặt phòng</span></div>
+        <div class="hero-stat"><strong>5★</strong><span>Trải nghiệm lưu trú</span></div>
+      </div>
+      <!-- Quick Search -->
+      <div class="search-bar">
+        <div class="sb-group">
+          <div class="sb-label"><i class="fa-solid fa-hotel"></i> Chi nhánh</div>
+          <select class="sb-select" id="qs-hotel">
+            <option value="">Tất cả khách sạn</option>
+          </select>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-group">
+          <div class="sb-label"><i class="fa-solid fa-door-open"></i> Loại phòng</div>
+          <select class="sb-select" id="qs-type">
+            <option value="">Tất cả loại phòng</option>
+          </select>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-group">
+          <div class="sb-label"><i class="fa-regular fa-calendar"></i> Check-in</div>
+          <input type="date" class="sb-input" id="qs-ci">
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-group">
+          <div class="sb-label"><i class="fa-regular fa-calendar"></i> Check-out</div>
+          <input type="date" class="sb-input" id="qs-co">
+        </div>
+        <button class="btn-search" onclick="quickSearch()"><i class="fa-solid fa-magnifying-glass"></i> Tìm phòng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promo Strip -->
+  <div class="promo-strip">
+    <div class="promo-track" id="promo-track"></div>
+  </div>
+
+  <!-- Luxury Story -->
+  <section class="luxury-story" id="luxury-story">
+    <div class="luxury-story-inner">
+      <div>
+        <div class="story-kicker">LUXURY HOTEL EXPERIENCE</div>
+        <h2 class="story-title">Tinh tế trong từng khoảnh khắc lưu trú</h2>
+        <p class="story-desc">
+          LuxeStay được thiết kế như một hành trình nghỉ dưỡng trọn vẹn: chọn phòng nhanh, xem tiện nghi rõ ràng, thêm dịch vụ đi kèm và quản lý booking ngay trong một giao diện duy nhất.
+        </p>
+      </div>
+      <div class="story-cards">
+        <div class="story-card"><span>Rooms & Suites</span></div>
+        <div class="story-card"><span>Signature Service</span></div>
+        <div class="story-card"><span>Curated Comfort</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hotels Section -->
+  <div class="section" id="hotels-section">
+    <div class="section-header">
+      <div class="section-title">Chi nhánh của chúng tôi</div>
+      <div class="section-sub">3 khách sạn cao cấp trải dài khắp Việt Nam</div>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="hotel-cards" id="hotels-list"></div>
+  </div>
+
+  <!-- Offers Section -->
+  <div class="section" id="offers-section" style="background:rgba(255,255,255,.62);border:1px solid rgba(185,147,90,.16);border-radius:var(--r-xl);margin:0 auto 32px;padding:44px">
+    <div class="section-header">
+      <div class="section-title"><i class="fa-solid fa-tag" style="color:var(--gold);margin-right:8px"></i>Ưu đãi đặc biệt</div>
+      <div class="section-sub">Dành riêng cho thành viên Loyalty & VIP</div>
+      <div class="divider-gold"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px" id="offers-list"></div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="section" id="services-section">
+    <div class="section-header">
+      <div class="section-title">Dịch vụ khách sạn</div>
+      <div class="section-sub">Trải nghiệm đẳng cấp 5 sao trong từng dịch vụ</div>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="services-grid" id="services-list"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background:var(--dark-2);border-top:1px solid var(--border);padding:24px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="nav-logo-gem" style="width:26px;height:26px;font-size:.65rem"><i class="fa-solid fa-gem"></i></div>
+      <span style="font-size:.82rem;font-weight:700">LuxeStay</span>
+      <span style="font-size:.75rem;color:var(--text-2)">© 2025 Hotel Chain System</span>
+    </div>
+    <div style="font-size:.75rem;color:var(--text-2);display:flex;gap:20px">
+      <span>Hotline: 1800-LUXE</span>
+      <span>Email: info@luxestay.vn</span>
+      <span>24/7 Support</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: AUTH (Login / Register)
+═══════════════════════════════════════ -->
+<div class="screen" id="screen-auth">
+  <div class="auth-wrap">
+    <div class="auth-bg-orb auth-bg-orb-1"></div>
+    <div class="auth-bg-orb auth-bg-orb-2"></div>
+    <div class="auth-card" id="auth-card">
+      <div class="auth-logo">
+        <div class="gem"><i class="fa-solid fa-gem"></i></div>
+        <div>
+          <div style="font-size:.85rem;font-weight:800;letter-spacing:.5px">LUXESTAY</div>
+          <div style="font-size:.68rem;color:var(--text-2)">Customer Portal</div>
+        </div>
+        <button onclick="goHome()" style="margin-left:auto;background:none;color:var(--text-2);font-size:.8rem;display:flex;align-items:center;gap:4px"><i class="fa-solid fa-arrow-left"></i> Trang chủ</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Đăng ký</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="auth-title">Chào mừng trở lại!</div>
+        <div class="auth-sub">Đăng nhập để đặt phòng và quản lý booking của bạn</div>
+        <div class="auth-form">
+          <div class="auth-fg">
+            <label class="auth-label"><i class="fa-regular fa-user"></i> Tên đăng nhập</label>
+            <input class="auth-input" id="ln-user" placeholder="Tên của bạn (theo hồ sơ)">
+          </div>
+          <div class="auth-fg">
+            <label class="auth-label"><i class="fa-solid fa-lock"></i> Mật khẩu</label>
+            <div class="pw-wrap">
+              <input class="auth-input" id="ln-pass" type="password" placeholder="Số điện thoại đã đăng ký">
+              <button class="pw-eye" type="button" onclick="togglePw('ln-pass',this)"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <div class="auth-hint"><i class="fa-solid fa-circle-info fa-xs"></i> Mật khẩu = Số điện thoại bạn đã đăng ký</div>
+          </div>
+          <div id="ln-error" class="auth-error hidden"><i class="fa-solid fa-triangle-exclamation"></i><span></span></div>
+          <button class="btn-auth" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i>&nbsp; Đăng nhập</button>
+        </div>
+        <div class="auth-switch">Chưa có tài khoản? <a onclick="switchAuthTab('register')">Đăng ký ngay</a></div>
+        <div class="auth-switch" style="margin-top:6px"><a onclick="goHome()" style="color:var(--text-2);font-size:.75rem"><i class="fa-solid fa-arrow-left fa-xs"></i> Xem phòng không cần đăng nhập</a></div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="form-register" class="hidden">
+        <div class="auth-title">Tạo tài khoản</div>
+        <div class="auth-sub">Đăng ký để hưởng ưu đãi thành viên và đặt phòng nhanh hơn</div>
+        <div class="auth-form">
+          <div class="auth-fg half-2">
+            <div class="auth-fg">
+              <label class="auth-label">Họ & đệm <span class="req">*</span></label>
+              <input class="auth-input" id="rg-ln" placeholder="Nguyễn Văn">
+            </div>
+            <div class="auth-fg">
+              <label class="auth-label">Tên <span class="req">*</span></label>
+              <input class="auth-input" id="rg-fn" placeholder="An">
+            </div>
+          </div>
+          <div class="auth-fg">
+            <label class="auth-label"><i class="fa-solid fa-phone"></i> Số điện thoại <span class="req">*</span></label>
+            <input class="auth-input" id="rg-phone" type="tel" placeholder="0901234567">
+            <div class="auth-hint">Đây cũng là mật khẩu đăng nhập của bạn</div>
+          </div>
+          <div class="auth-fg half-2">
+            <div class="auth-fg">
+              <label class="auth-label">Ngày sinh <span class="req">*</span></label>
+              <input class="auth-input" id="rg-dob" placeholder="dd/mm/yyyy">
+            </div>
+            <div class="auth-fg">
+              <label class="auth-label">Giới tính</label>
+              <select class="auth-select" id="rg-gender">
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+          </div>
+          <div class="auth-fg">
+            <label class="auth-label"><i class="fa-solid fa-id-card"></i> CCCD / Hộ chiếu <span class="req">*</span></label>
+            <input class="auth-input" id="rg-cccd" placeholder="012345678901">
+          </div>
+          <div class="auth-fg">
+            <label class="auth-label"><i class="fa-regular fa-envelope"></i> Email</label>
+            <input class="auth-input" id="rg-email" type="email" placeholder="email@example.com">
+          </div>
+          <div class="auth-fg">
+            <label class="auth-label"><i class="fa-solid fa-location-dot"></i> Địa chỉ</label>
+            <input class="auth-input" id="rg-addr" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành">
+          </div>
+          <div id="rg-error" class="auth-error hidden"><i class="fa-solid fa-triangle-exclamation"></i><span></span></div>
+          <button class="btn-auth" onclick="doRegister()"><i class="fa-solid fa-user-plus"></i>&nbsp; Tạo tài khoản</button>
+        </div>
+        <div class="auth-switch">Đã có tài khoản? <a onclick="switchAuthTab('login')">Đăng nhập</a></div>
+      </div>
+
+      <!-- SECURITY QUIZ (step 2 after login) -->
+      <div id="form-quiz" class="hidden">
+        <div class="auth-title">Xác minh bảo mật</div>
+        <div class="auth-sub">Trả lời 2 câu hỏi để xác nhận đây là chính chủ tài khoản</div>
+        <div class="quiz-wrap">
+          <div class="quiz-header"><i class="fa-solid fa-shield-halved"></i> Câu hỏi bảo mật — Bước <span id="quiz-step-num">1</span>/2</div>
+          <div class="quiz-progress" id="quiz-progress"></div>
+          <div class="quiz-q" id="quiz-question"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+        </div>
+        <div id="quiz-error" class="auth-error hidden" style="margin-bottom:12px"><i class="fa-solid fa-triangle-exclamation"></i><span></span></div>
+        <div id="quiz-success" class="auth-success hidden" style="margin-bottom:12px"><i class="fa-solid fa-circle-check"></i><span></span></div>
+        <button class="btn-auth" id="quiz-next-btn" onclick="quizNext()" disabled><i class="fa-solid fa-arrow-right"></i>&nbsp; Tiếp theo</button>
+        <div class="auth-switch" style="margin-top:10px"><a onclick="switchAuthTab('login')" style="color:var(--text-2);font-size:.75rem"><i class="fa-solid fa-arrow-left fa-xs"></i> Quay lại</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN: PORTAL (logged in)
+═══════════════════════════════════════ -->
+<div class="screen" id="screen-portal">
+  <div class="portal-wrap">
+    <!-- Rooms Section -->
+    <div class="section" id="rooms-section">
+      <div class="section-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <div>
+            <div class="section-title"><i class="fa-solid fa-door-open" style="color:var(--gold);margin-right:8px"></i>Tất cả phòng</div>
+            <div class="section-sub">Chọn phòng phù hợp với nhu cầu của bạn</div>
+            <div class="divider-gold"></div>
+          </div>
+          <button onclick="showMyBookings()" style="padding:8px 16px;border-radius:var(--r-full);border:1px solid var(--border-s);background:rgba(201,169,110,0.08);color:var(--gold);font-size:.8rem;font-weight:600">
+            <i class="fa-solid fa-clock-rotate-left"></i> Booking của tôi
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-bar-title"><i class="fa-solid fa-sliders"></i> Lọc:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="type-filter-chips">
+          <button class="filter-chip active" data-filter-type="" onclick="setFilter('type','')">Tất cả</button>
+        </div>
+        <div class="sb-divider" style="height:28px"></div>
+        <select class="filter-select-c" id="f-hotel-p" onchange="CP.filters.hotel=this.value;renderPortalRooms()">
+          <option value="">Tất cả chi nhánh</option>
+        </select>
+        <select class="filter-select-c" id="f-status-p" onchange="CP.filters.status=this.value;renderPortalRooms()">
+          <option value="">Tất cả trạng thái</option>
+          <option value="available">Còn trống</option>
+          <option value="reserved">Đã đặt</option>
+          <option value="occupied">Đang thuê</option>
+          <option value="maintenance">Bảo trì</option>
+        </select>
+        <div class="filter-range">
+          <span>Giá:</span>
+          <input type="range" id="f-price-p" min="0" max="15000000" step="500000" value="15000000" oninput="updatePriceLabel(this.value);renderPortalRooms()">
+          <span id="f-price-label" style="color:var(--gold);font-weight:600;min-width:60px">Max</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="filter-chip" onclick="setSort('price_asc')"><i class="fa-solid fa-arrow-up-short-wide fa-xs"></i> Giá thấp</button>
+          <button class="filter-chip" onclick="setSort('price_desc')"><i class="fa-solid fa-arrow-down-wide-short fa-xs"></i> Giá cao</button>
+        </div>
+        <span class="result-count" id="result-count"></span>
+      </div>
+
+      <div class="rooms-grid stagger" id="portal-rooms-grid"></div>
+    </div>
+
+    <!-- Portal Services -->
+    <div class="section" style="padding-top:0" id="portal-services-section">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-concierge-bell" style="color:var(--gold);margin-right:8px"></i>Dịch vụ đi kèm</div>
+        <div class="section-sub">Thêm vào đặt phòng để có trải nghiệm hoàn hảo</div>
+        <div class="divider-gold"></div>
+      </div>
+      <div class="services-grid" id="portal-svcs-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     BOOKING DRAWER
+═══════════════════════════════════════ -->
+<div class="booking-overlay hidden" id="booking-overlay" onclick="closeBookingOutside(event)">
+  <div class="booking-drawer" id="booking-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title" id="drawer-title">Đặt phòng</div>
+      <button class="drawer-close" onclick="closeBooking()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Steps -->
+    <div class="booking-steps" id="bk-steps">
+      <div class="bk-step active" id="bk-s1"><div class="bk-step-num">1</div><span>Thời gian</span></div>
+      <div class="bk-step" id="bk-s2"><div class="bk-step-num">2</div><span>Dịch vụ</span></div>
+      <div class="bk-step" id="bk-s3"><div class="bk-step-num">3</div><span>Xác nhận</span></div>
+    </div>
+
+    <div id="bk-content"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-c"></div>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script>
+'use strict';
+// ─── State ────────────────────────────────────────────────────
+const CP = {
+  currentUser: null,           // logged-in customer (GuestRecord)
+  pendingLogin: null,          // user waiting for quiz
+  currentRoom: null,           // room being booked
+  quizStep: 0,
+  quizAnswers: [],
+  quizCorrect: 0,
+  filters: { type:'', hotel:'', status:'', maxPrice:15000000, sort:'price_asc' },
+  bkStep: 1,
+  selectedServices: [],
+  bookingRoom: null,
+};
+
+// ─── Formatting ───────────────────────────────────────────────
+const fmtMoney = v => new Intl.NumberFormat('vi-VN').format(v) + ' ₫';
+const fmtMoneyS = v => v>=1e6?(v/1e6).toFixed(1)+' triệu ₫':fmtMoney(v);
+const fmtDate = s => { try{return new Date(s).toLocaleDateString('vi-VN')}catch{return s} };
+const diffDays = (a,b) => Math.max(1,Math.round((new Date(b)-new Date(a))/(864e5)));
+
+const SESSION_KEY = 'LUXESTAY_CUSTOMER_SESSION_V1';
+
+const ROOM_IMAGE_FALLBACK = [
+  'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=82',
+  'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=82',
+  'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=82',
+  'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=82'
+];
+
+const ROOM_IMAGE_BY_TYPE = {
+  standard: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=82',
+  superior: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=82',
+  deluxe: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=82',
+  executive: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=82',
+  premier: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=82',
+  suite: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=82',
+  family: 'https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=82',
+  villa: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=82',
+  presidential: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=82',
+  penthouse: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=1200&q=82'
+};
+
+const ROOM_TYPE_ORDER = ['Standard','Superior','Deluxe','Premier','Executive','Suite','Family','Villa','Penthouse','Presidential'];
+
+function normalizeRoomType(type) {
+  return String(type || 'Room').trim();
+}
+
+function getRoomTypes() {
+  const types = [...new Set((DB.rooms || []).map(r => normalizeRoomType(r.type)).filter(Boolean))];
+  return types.sort((a,b)=>{
+    const ia = ROOM_TYPE_ORDER.findIndex(x => a.toLowerCase().includes(x.toLowerCase()));
+    const ib = ROOM_TYPE_ORDER.findIndex(x => b.toLowerCase().includes(x.toLowerCase()));
+    const pa = ia === -1 ? 99 : ia;
+    const pb = ib === -1 ? 99 : ib;
+    return pa === pb ? a.localeCompare(b, 'vi') : pa - pb;
+  });
+}
+
+function getRoomTypeKey(type) {
+  const t = normalizeRoomType(type).toLowerCase();
+  if (t.includes('president')) return 'presidential';
+  if (t.includes('penthouse')) return 'penthouse';
+  if (t.includes('villa')) return 'villa';
+  if (t.includes('family')) return 'family';
+  if (t.includes('executive')) return 'executive';
+  if (t.includes('premier')) return 'premier';
+  if (t.includes('suite')) return 'suite';
+  if (t.includes('deluxe')) return 'deluxe';
+  if (t.includes('superior')) return 'superior';
+  if (t.includes('standard')) return 'standard';
+  return t.replace(/\s+/g,'-');
+}
+
+function getRoomImage(room) {
+  const key = getRoomTypeKey(room?.type);
+  if (ROOM_IMAGE_BY_TYPE[key]) return ROOM_IMAGE_BY_TYPE[key];
+
+  const raw = String(room?.id || room?.name || key || '0');
+  const score = raw.split('').reduce((sum,ch)=>sum + ch.charCodeAt(0), 0);
+  return ROOM_IMAGE_FALLBACK[score % ROOM_IMAGE_FALLBACK.length];
+}
+
+function getRoomTypeIcon(type) {
+  const key = getRoomTypeKey(type);
+  if (key === 'presidential' || key === 'penthouse') return 'fa-crown';
+  if (key === 'villa') return 'fa-house-chimney-window';
+  if (key === 'family') return 'fa-people-roof';
+  if (key === 'executive' || key === 'premier') return 'fa-briefcase';
+  if (key === 'suite') return 'fa-star';
+  if (key === 'deluxe') return 'fa-bath';
+  return 'fa-bed';
+}
+
+function isLuxuryRoomType(type) {
+  const key = getRoomTypeKey(type);
+  return ['suite','presidential','penthouse','villa','executive','premier'].includes(key);
+}
+
+function saveSession(user) {
+  try {
+    if (user?.id) localStorage.setItem(SESSION_KEY, JSON.stringify({ guestId:user.id, savedAt:Date.now() }));
+  } catch(e) {}
+}
+
+function restoreSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    const guest = DB.guests.find(g => g.id === data.guestId);
+    if (guest) CP.currentUser = guest;
+    else localStorage.removeItem(SESSION_KEY);
+  } catch(e) {}
+}
+
+function clearSession() {
+  try { localStorage.removeItem(SESSION_KEY); } catch(e) {}
+}
+
+function populateRoomTypeControls() {
+  const types = getRoomTypes();
+
+  const qsType = document.getElementById('qs-type');
+  if (qsType) {
+    const selected = CP.filters.type || qsType.value || '';
+    qsType.innerHTML = `<option value="">Tất cả loại phòng</option>` +
+      types.map(t => `<option value="${t}" ${selected===t?'selected':''}>${t}</option>`).join('');
+  }
+
+  const chips = document.getElementById('type-filter-chips');
+  if (chips) {
+    chips.innerHTML = `<button class="filter-chip ${!CP.filters.type?'active':''}" data-filter-type="" onclick="setFilter('type','')">Tất cả</button>` +
+      types.map(t => `<button class="filter-chip ${CP.filters.type===t?'active':''}" data-filter-type="${t}" onclick="setFilter('type','${t.replace(/'/g,"\\'")}')">${t}</button>`).join('');
+  }
+}
+
+function syncTypeChipActive() {
+  document.querySelectorAll('[data-filter-type]').forEach(btn=>{
+    btn.classList.toggle('active', (btn.dataset.filterType || '') === (CP.filters.type || ''));
+  });
+}
+
+function setupDynamicPriceRange() {
+  const priceInput = document.getElementById('f-price-p');
+  if (!priceInput || !DB.rooms?.length) return;
+  const maxRoomPrice = Math.max(...DB.rooms.map(r => Number(r.price || 0)));
+  const roundedMax = Math.max(500000, Math.ceil(maxRoomPrice / 500000) * 500000);
+  priceInput.max = String(roundedMax);
+  if (!CP.filters.maxPrice || CP.filters.maxPrice === 15000000) {
+    CP.filters.maxPrice = roundedMax;
+    priceInput.value = String(roundedMax);
+  }
+  updatePriceLabel(priceInput.value);
+}
+
+
+// ─── Toast ────────────────────────────────────────────────────
+function toast(type, msg, sub='') {
+  const icons = {success:'fa-circle-check',error:'fa-circle-xmark',info:'fa-circle-info',warn:'fa-triangle-exclamation'};
+  const colors= {success:'#10b981',error:'#ef4444',info:'var(--gold)',warn:'#f59e0b'};
+  const id = 'tc_'+Date.now();
+  const el = document.createElement('div');
+  el.className='toast-c'; el.id=id;
+  el.innerHTML=`<i class="fa-solid ${icons[type]}" style="color:${colors[type]};flex-shrink:0"></i><div><div style="font-weight:600">${msg}</div>${sub?`<div style="font-size:.75rem;color:var(--text-2);margin-top:1px">${sub}</div>`:''}</div>`;
+  document.getElementById('toast-c').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),280)},3500);
+}
+
+// ─── Screen manager ───────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome() { showScreen('screen-home'); }
+function scrollToSection(id) {
+  showScreen('screen-home');
+  setTimeout(()=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'})},100);
+}
+function showAuth(tab='login') {
+  showScreen('screen-auth');
+  switchAuthTab(tab);
+}
+function showPortal() {
+  if (!CP.currentUser) { showAuth('login'); return; }
+  showScreen('screen-portal');
+  populateRoomTypeControls();
+  renderPortalRooms();
+  renderPortalServices();
+}
+
+// ─── Nav update ───────────────────────────────────────────────
+function updateNav() {
+  const actions = document.getElementById('nav-actions');
+  if (CP.currentUser) {
+    const g = CP.currentUser;
+    const initials = g.firstName[0].toUpperCase();
+    const tier = g.loyaltyTier !== 'Standard' ? `<span class="nav-user-badge">${g.loyaltyTier}</span>` : '';
+    actions.innerHTML = `
+      <div class="nav-user" onclick="showPortal()">
+        <div class="nav-user-avatar">${initials}</div>
+        <div class="nav-user-name">${g.firstName}</div>
+        ${tier}
+      </div>
+      <button onclick="logout()" style="padding:7px 14px;border-radius:var(--r-full);border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.08);color:#ef4444;font-size:.78rem;font-weight:600">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>`;
+  } else {
+    actions.innerHTML = `
+      <button class="btn-nav-login" onclick="showAuth('login')">Đăng nhập</button>
+      <button class="btn-nav-signup" onclick="showAuth('register')">Đăng ký</button>`;
+  }
+}
+function logout() {
+  CP.currentUser = null;
+  clearSession();
+  updateNav();
+  showScreen('screen-home');
+  toast('info','Đã đăng xuất','Hẹn gặp lại tại LuxeStay!');
+}
+
+// ─── AUTH TAB ─────────────────────────────────────────────────
+function switchAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('form-login').classList.toggle('hidden', tab!=='login');
+  document.getElementById('form-register').classList.toggle('hidden', tab!=='register');
+  document.getElementById('form-quiz').classList.add('hidden');
+}
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  const isText = inp.type==='text';
+  inp.type = isText?'password':'text';
+  btn.innerHTML = `<i class="fa-regular ${isText?'fa-eye':'fa-eye-slash'}"></i>`;
+}
+
+// ─── LOGIN (Customer) ─────────────────────────────────────────
+function doLogin() {
+  const username = document.getElementById('ln-user').value.trim();
+  const password = document.getElementById('ln-pass').value.trim();
+  const errEl = document.getElementById('ln-error');
+  errEl.classList.add('hidden');
+
+  if (!username || !password) {
+    errEl.querySelector('span').textContent = 'Vui lòng nhập đầy đủ thông tin';
+    errEl.classList.remove('hidden'); return;
+  }
+
+  // Customer login: username = firstName, password = phone
+  const guest = DB.guests.find(g =>
+    g.firstName.toLowerCase() === username.toLowerCase() && g.phone === password
+  );
+
+  if (!guest) {
+    errEl.querySelector('span').textContent = 'Tên đăng nhập hoặc mật khẩu không đúng. Lưu ý: mật khẩu là số điện thoại của bạn.';
+    errEl.classList.remove('hidden'); return;
+  }
+
+  // Proceed to security quiz
+  CP.pendingLogin = guest;
+  startQuiz(guest);
+}
+
+// ─── REGISTER ─────────────────────────────────────────────────
+function doRegister() {
+  const fn    = document.getElementById('rg-fn').value.trim();
+  const ln    = document.getElementById('rg-ln').value.trim();
+  const phone = document.getElementById('rg-phone').value.trim();
+  const dob   = document.getElementById('rg-dob').value.trim();
+  const cccd  = document.getElementById('rg-cccd').value.trim();
+  const email = document.getElementById('rg-email').value.trim();
+  const addr  = document.getElementById('rg-addr').value.trim();
+  const gender= document.getElementById('rg-gender').value;
+  const errEl = document.getElementById('rg-error');
+  errEl.classList.add('hidden');
+
+  if (!fn||!ln||!phone||!dob||!cccd) {
+    errEl.querySelector('span').textContent='Vui lòng điền đủ thông tin bắt buộc (*)';
+    errEl.classList.remove('hidden'); return;
+  }
+  if (!/^\d{9,11}$/.test(phone)) {
+    errEl.querySelector('span').textContent='Số điện thoại không hợp lệ (9-11 chữ số)';
+    errEl.classList.remove('hidden'); return;
+  }
+  if (DB.guests.find(g=>g.phone===phone)) {
+    errEl.querySelector('span').textContent='Số điện thoại này đã được đăng ký';
+    errEl.classList.remove('hidden'); return;
+  }
+  if (DB.guests.find(g=>g.firstName.toLowerCase()===fn.toLowerCase()&&g.phone===phone)) {
+    errEl.querySelector('span').textContent='Tài khoản đã tồn tại';
+    errEl.classList.remove('hidden'); return;
+  }
+
+  const id = DB.nextId('G', DB.guests);
+  const newGuest = {
+    id, type:'Regular', firstName:fn, lastName:ln, cccd, dob, gender, phone,
+    email, address:addr||'Chưa cập nhật', nationality:'Vietnamese',
+    loyaltyPoints:0, loyaltyTier:'Standard', vipButler:'',
+    createdAt: new Date().toISOString().slice(0,10)
+  };
+  DB.addGuest(newGuest);
+
+  toast('success','Đăng ký thành công!',`Chào mừng ${ln} ${fn} đến với LuxeStay`);
+  // Auto login
+  CP.pendingLogin = newGuest;
+  startQuiz(newGuest);
+}
+
+// ─── SECURITY QUIZ ────────────────────────────────────────────
+function buildQuizQuestions(guest) {
+  const qs = [];
+
+  // Q1: Gender
+  const genderOpts = ['Nam','Nữ','Khác'].sort(()=>Math.random()-.5);
+  qs.push({
+    question: `Giới tính bạn đã đăng ký trong hồ sơ là gì?`,
+    options: genderOpts,
+    answer: guest.gender
+  });
+
+  // Q2: Date of birth — day
+  const [d,m,y] = guest.dob.split('/');
+  const wrongDays = [String(+d+2).padStart(2,'0'),String(+d-2<1?+d+5:+d-2).padStart(2,'0'),String(+d+4).padStart(2,'0')];
+  const dayOpts = [d.padStart(2,'0'), ...wrongDays.slice(0,3)].sort(()=>Math.random()-.5);
+  qs.push({
+    question: `Ngày sinh (ngày) bạn đã đăng ký là bao nhiêu?`,
+    options: dayOpts,
+    answer: d.padStart(2,'0')
+  });
+
+  return qs;
+}
+
+function startQuiz(guest) {
+  document.getElementById('form-login').classList.add('hidden');
+  document.getElementById('form-register').classList.add('hidden');
+  document.getElementById('form-quiz').classList.remove('hidden');
+
+  CP.quizStep = 0;
+  CP.quizAnswers = [];
+  CP.quizCorrect = 0;
+  CP._quizQuestions = buildQuizQuestions(guest);
+  renderQuizStep();
+}
+
+function renderQuizStep() {
+  const qs   = CP._quizQuestions;
+  const step = CP.quizStep;
+  const total= qs.length;
+  document.getElementById('quiz-step-num').textContent = step+1;
+
+  // Progress dots
+  document.getElementById('quiz-progress').innerHTML =
+    Array.from({length:total},(_,i)=>`<div class="quiz-dot ${i<step?'done':i===step?'current':''}"></div>`).join('');
+
+  const q = qs[step];
+  document.getElementById('quiz-question').textContent = q.question;
+  document.getElementById('quiz-options').innerHTML = q.options.map(opt=>`
+    <button class="quiz-opt" onclick="selectQuizOpt(this,'${opt}','${q.answer}')">${opt}</button>`
+  ).join('');
+
+  document.getElementById('quiz-next-btn').disabled = true;
+  document.getElementById('quiz-error').classList.add('hidden');
+  document.getElementById('quiz-success').classList.add('hidden');
+  document.getElementById('quiz-next-btn').textContent = step+1<total?'Tiếp theo →':'Hoàn tất xác minh ✓';
+}
+
+function selectQuizOpt(btn, selected, answer) {
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.remove('selected');b.disabled=false;});
+  btn.classList.add('selected');
+  CP.quizAnswers[CP.quizStep] = { selected, answer, correct: selected===answer };
+  document.getElementById('quiz-next-btn').disabled = false;
+}
+
+function quizNext() {
+  const ans = CP.quizAnswers[CP.quizStep];
+  if (!ans) return;
+
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(b=>{ b.disabled=true; if(b.textContent===ans.answer) b.classList.add('correct'); });
+  if (!ans.correct) { document.querySelector('.quiz-opt.selected')?.classList.add('wrong'); }
+
+  if (ans.correct) CP.quizCorrect++;
+
+  const nextBtn = document.getElementById('quiz-next-btn');
+  nextBtn.disabled = true;
+
+  setTimeout(()=>{
+    CP.quizStep++;
+    if (CP.quizStep < CP._quizQuestions.length) {
+      renderQuizStep();
+    } else {
+      // Final result
+      if (CP.quizCorrect >= 1) { // Pass if ≥1/2 correct
+        const successEl = document.getElementById('quiz-success');
+        successEl.querySelector('span').textContent =
+          CP.quizCorrect===2 ? 'Xác minh thành công! Đang đăng nhập...' : 'Xác minh 1/2 — Cho phép truy cập hạn chế.';
+        successEl.classList.remove('hidden');
+        setTimeout(()=>{
+          CP.currentUser = CP.pendingLogin;
+          CP.pendingLogin = null;
+          saveSession(CP.currentUser);
+          updateNav();
+          toast('success',`Chào mừng, ${CP.currentUser.firstName}!`,
+            CP.currentUser.loyaltyTier!=='Standard'?`Hạng thành viên: ${CP.currentUser.loyaltyTier}`:'Khách hàng mới');
+          showPortal();
+        }, 1200);
+      } else {
+        const errEl = document.getElementById('quiz-error');
+        errEl.querySelector('span').textContent = 'Xác minh thất bại. Vui lòng kiểm tra lại thông tin và thử đăng nhập lại.';
+        errEl.classList.remove('hidden');
+        nextBtn.textContent = 'Thử lại';
+        nextBtn.disabled = false;
+        nextBtn.onclick = ()=>{ CP.pendingLogin&&startQuiz(CP.pendingLogin); };
+      }
+    }
+  }, 700);
+}
+
+// ─── HOME PAGE RENDER ─────────────────────────────────────────
+function renderHomePage() {
+  populateRoomTypeControls();
+
+  // Hotels
+  const hotelList = document.getElementById('hotels-list');
+  hotelList.innerHTML = DB.hotels.map(h=>{
+    const rooms = DB.rooms.filter(r=>r.hotelId===h.id);
+    const avail = rooms.filter(r=>r.status==='available').length;
+    const minPrice = rooms.length ? Math.min(...rooms.map(r=>Number(r.price||0))) : 0;
+    return `<div class="hotel-card-c" onclick="filterByHotel('${h.id}')">
+      <div class="hotel-icon-c"><i class="fa-solid fa-hotel"></i></div>
+      <div class="hotel-info-c">
+        <h4>${h.name}</h4>
+        <div class="addr"><i class="fa-solid fa-location-dot fa-xs" style="color:var(--gold)"></i> ${h.address}</div>
+        <div style="display:flex;gap:12px;font-size:.72rem;flex-wrap:wrap">
+          <span style="color:var(--gold-dk)">${'★'.repeat(h.rating)}</span>
+          <span style="color:var(--text-2)">${h.type}</span>
+          <span class="hotel-avail"><i class="fa-solid fa-circle" style="font-size:.4rem"></i>${avail} phòng trống</span>
+        </div>
+        <div style="margin-top:8px;font-size:.75rem;color:var(--text-2);line-height:1.6">
+          <div><i class="fa-solid fa-phone fa-xs"></i> ${h.phone}</div>
+          <div><i class="fa-regular fa-envelope fa-xs"></i> ${h.email}</div>
+          ${minPrice?`<div style="margin-top:4px;color:var(--gold-dk);font-weight:900">Từ ${fmtMoneyS(minPrice)}/đêm</div>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Offers
+  const offers = [
+    {icon:'fa-crown',title:'Ưu đãi Diamond',desc:'Giảm 25% toàn bộ phòng Suite/Villa/Premium, kèm ưu tiên dịch vụ cá nhân và spa complimentary',badge:'Diamond',color:'#3b82f6'},
+    {icon:'fa-gem',title:'Ưu đãi Platinum',desc:'Giảm 15% + breakfast miễn phí + upgrade phòng ưu tiên khi có sẵn',badge:'Platinum',color:'#64748b'},
+    {icon:'fa-star',title:'Ưu đãi Gold',desc:'Giảm 10% + late check-out 14h + welcome amenity chào mừng',badge:'Gold',color:'var(--gold-dk)'},
+    {icon:'fa-tag',title:'Early Bird -20%',desc:'Đặt trước 30 ngày — áp dụng linh hoạt theo hạng phòng và chi nhánh',badge:'Tất cả',color:'var(--green)'},
+  ];
+  document.getElementById('offers-list').innerHTML = offers.map(o=>`
+    <div style="background:#fff;border:1px solid rgba(185,147,90,.16);border-radius:24px;padding:20px;transition:.2s;box-shadow:0 10px 28px rgba(20,25,22,.06)" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='rgba(185,147,90,.45)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(185,147,90,.16)'">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:40px;height:40px;border-radius:14px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:${o.color}"><i class="fa-solid ${o.icon}"></i></div>
+        <div>
+          <div style="font-weight:900;font-size:.92rem;color:var(--forest)">${o.title}</div>
+          <span style="font-size:.66rem;padding:2px 8px;border-radius:var(--r-full);background:rgba(185,147,90,.10);color:${o.color};font-weight:900">${o.badge}</span>
+        </div>
+      </div>
+      <p style="font-size:.8rem;color:var(--text-2);line-height:1.6">${o.desc}</p>
+      <button onclick="showPortal()" style="margin-top:12px;padding:8px 15px;border-radius:var(--r-full);border:1px solid rgba(185,147,90,.32);color:var(--gold-dk);background:#fff;font-size:.76rem;font-weight:900;cursor:pointer">Đặt ngay →</button>
+    </div>`).join('');
+
+  // Services
+  const svcIcons={Restaurant:'🍽',Spa:'💆',Transport:'🚗',RoomService:'🛎',Laundry:'👕',Minibar:'🍾',Recreation:'🏊',VIP:'👑',Reception:'📋'};
+  document.getElementById('services-list').innerHTML = DB.services.slice(0,8).map(s=>`
+    <div class="service-card-c">
+      <div class="svc-icon-c">${svcIcons[s.category]||'📦'}</div>
+      <div class="svc-name-c">${s.name}</div>
+      <div class="svc-desc-c">${s.description}</div>
+      <div class="svc-price-c">${s.price?fmtMoney(s.price):'Miễn phí'}<span style="font-size:.7rem;font-weight:600;color:var(--text-2)">/${s.unit.replace('per_','')}</span></div>
+    </div>`).join('');
+
+  // Quick search dropdowns
+  const qsHotel = document.getElementById('qs-hotel');
+  if (qsHotel && qsHotel.options.length <= 1) {
+    DB.hotels.forEach(h=>{ const o=document.createElement('option'); o.value=h.id; o.textContent=h.name; qsHotel.appendChild(o); });
+  }
+
+  // Set today dates
+  const today = new Date().toISOString().slice(0,10);
+  const tmrw  = new Date(Date.now()+864e5).toISOString().slice(0,10);
+  if (document.getElementById('qs-ci')) document.getElementById('qs-ci').value = today;
+  if (document.getElementById('qs-co')) document.getElementById('qs-co').value = tmrw;
+
+  // Promo strip
+  const promos = ['✓ Miễn phí huỷ phòng 24h','✓ Giá tốt nhất đảm bảo','✓ Thanh toán an toàn 256-bit SSL','✓ Check-in linh hoạt từ 14:00','✓ Wi-Fi tốc độ cao miễn phí','✓ Hỗ trợ 24/7 bằng tiếng Việt','✓ Tích luỹ điểm Loyalty mỗi lần đặt'];
+  const track = document.getElementById('promo-track');
+  const doubled = [...promos,...promos];
+  track.innerHTML = doubled.map(p=>`<div class="promo-item"><i class="fa-solid fa-gem fa-xs"></i>${p}</div>`).join('');
+}
+
+function quickSearch() {
+  const hotel = document.getElementById('qs-hotel').value;
+  const type  = document.getElementById('qs-type').value;
+  CP.filters.hotel = hotel;
+  CP.filters.type  = type;
+  if (!CP.currentUser) { showAuth('login'); return; }
+  showPortal();
+}
+
+function filterByHotel(hotelId) {
+  CP.filters.hotel = hotelId;
+  if (!CP.currentUser) { showAuth('login'); return; }
+  showPortal();
+}
+
+// ─── PORTAL: Room list ────────────────────────────────────────
+function initPortalFilters() {
+  populateRoomTypeControls();
+  setupDynamicPriceRange();
+
+  const sel = document.getElementById('f-hotel-p');
+  if (sel && sel.options.length <= 1) {
+    DB.hotels.forEach(h=>{ const o=new Option(h.name,h.id); sel.appendChild(o); });
+  }
+  if (sel) sel.value = CP.filters.hotel || '';
+  const statusEl = document.getElementById('f-status-p');
+  if (statusEl) statusEl.value = CP.filters.status || '';
+  syncTypeChipActive();
+}
+
+function setFilter(key, val) {
+  CP.filters[key] = val;
+  if (key === 'type') syncTypeChipActive();
+  renderPortalRooms();
+}
+
+function setSort(val) {
+  CP.filters.sort = val;
+  document.querySelectorAll('.filter-chip').forEach(c=>{
+    if (!c.dataset.filterType && (c.textContent.includes('Giá thấp') || c.textContent.includes('Giá cao'))) {
+      c.classList.toggle('active',
+        (c.textContent.includes('Giá thấp')&&val==='price_asc')||
+        (c.textContent.includes('Giá cao')&&val==='price_desc')
+      );
+    }
+  });
+  renderPortalRooms();
+}
+
+function updatePriceLabel(val) {
+  CP.filters.maxPrice = Number(val);
+  const el = document.getElementById('f-price-label');
+  const priceInput = document.getElementById('f-price-p');
+  const maxVal = Number(priceInput?.max || 15000000);
+  if (el) el.textContent = Number(val) >= maxVal ? 'Max' : fmtMoneyS(+val);
+}
+
+function renderPortalRooms() {
+  initPortalFilters();
+  const hotel  = document.getElementById('f-hotel-p')?.value||'';
+  const status = document.getElementById('f-status-p')?.value||'';
+  const maxP   = parseInt(document.getElementById('f-price-p')?.value||CP.filters.maxPrice||15000000);
+
+  let rooms = DB.rooms.filter(r=>{
+    if (CP.filters.type && r.type!==CP.filters.type) return false;
+    if (hotel  && r.hotelId!==hotel)   return false;
+    if (status && r.status!==status)   return false;
+    if (r.price > maxP)                return false;
+    return true;
+  });
+
+  rooms.sort((a,b)=>CP.filters.sort==='price_desc'?b.price-a.price:a.price-b.price);
+
+  document.getElementById('result-count').textContent = `${rooms.length} phòng`;
+
+  const grid = document.getElementById('portal-rooms-grid');
+  if (rooms.length===0) {
+    grid.innerHTML=`<div style="grid-column:1/-1"><div class="empty-s" style="text-align:center;padding:58px 20px;color:var(--text-2);background:#fff;border-radius:28px;border:1px solid rgba(185,147,90,.16)"><i class="fa-solid fa-door-closed" style="font-size:2.6rem;opacity:.4;display:block;margin-bottom:12px"></i><div style="font-weight:900;color:var(--forest)">Không tìm thấy phòng phù hợp</div><div style="font-size:.84rem;margin-top:6px">Thử điều chỉnh loại phòng, chi nhánh, trạng thái hoặc khoảng giá</div></div></div>`;
+    return;
+  }
+
+  const statusText = {available:'Còn trống',occupied:'Đang thuê',maintenance:'Bảo trì',reserved:'Đã đặt'};
+  const statusClass = {available:'badge-avail',occupied:'badge-occup',maintenance:'badge-maint',reserved:'badge-reserved'};
+
+  grid.innerHTML = rooms.map(r=>{
+    const h = DB.getHotel(r.hotelId);
+    const st = r.status || 'available';
+    const canBook  = st === 'available';
+    const amenities = String(r.amenities || '').split(',').map(a=>a.trim()).filter(Boolean);
+    const amenList = amenities.slice(0,4);
+    const typeIcon = getRoomTypeIcon(r.type);
+    const luxury = isLuxuryRoomType(r.type);
+    const statusBadge = `<span class="badge-c ${statusClass[st] || 'badge-maint'}"><i class="fa-solid fa-circle" style="font-size:.35rem"></i>${statusText[st] || st}</span>`;
+    const typeBadge = luxury
+      ? `<span class="badge-c badge-luxury"><i class="fa-solid ${typeIcon}"></i>${r.type}</span>`
+      : `<span class="badge-c" style="background:rgba(255,250,242,.92);color:var(--text-2);border:1px solid rgba(185,147,90,.20)">${r.type}</span>`;
+
+    return `
+    <div class="room-card-c ${!canBook?'is-disabled':''}" ${canBook?`onclick="openBooking('${r.id}')"`:''}>
+      <div class="room-card-img">
+        <img class="room-photo" src="${getRoomImage(r)}" alt="${r.name}" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <i class="fa-solid ${typeIcon} room-card-img-icon" style="display:none"></i>
+        <div class="room-card-img-badge">${statusBadge}</div>
+        <div class="room-card-img-price">${fmtMoneyS(r.price)}<div class="room-card-price-sub">/đêm</div></div>
+      </div>
+      <div class="room-card-body">
+        <div class="room-card-hotel"><i class="fa-solid fa-hotel fa-xs"></i> ${h?.name||r.hotelId}</div>
+        <div class="room-card-name">${r.name} ${typeBadge}</div>
+        <div class="room-card-meta">
+          <span><i class="fa-solid fa-layer-group"></i>Tầng ${r.floor}</span>
+          <span><i class="fa-solid fa-user-group"></i>${r.capacity} người</span>
+          <span><i class="fa-solid fa-expand"></i>${r.area}m²</span>
+        </div>
+        <div class="room-card-amenities">
+          ${amenList.map(a=>`<span class="amen-tag">${a}</span>`).join('')}
+          ${amenities.length>4?`<span class="amen-tag">+${amenities.length-4}</span>`:''}
+        </div>
+        <div class="room-card-footer">
+          <div class="room-status-c">
+            <div class="status-dot-c ${st}"></div>
+            <span style="color:var(--text-2)">${statusText[st] || st}</span>
+          </div>
+          <button class="btn-book-now" ${!canBook?'disabled':''} onclick="event.stopPropagation();${canBook?`openBooking('${r.id}')`:''}">
+            ${canBook?'<i class="fa-solid fa-calendar-plus"></i> Đặt phòng':'Không khả dụng'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPortalServices() {
+  const svcIcons={Restaurant:'🍽',Spa:'💆',Transport:'🚗',RoomService:'🛎',Laundry:'👕',Minibar:'🍾',Recreation:'🏊',VIP:'👑',Reception:'📋'};
+  const grid = document.getElementById('portal-svcs-grid');
+  grid.innerHTML = DB.services.filter(s=>s.available&&s.category!=='VIP').map(s=>`
+    <div class="service-card-c">
+      <div class="svc-icon-c">${svcIcons[s.category]||'📦'}</div>
+      <div class="svc-name-c">${s.name}</div>
+      <div class="svc-desc-c">${s.description}</div>
+      <div class="svc-price-c">${s.price?fmtMoney(s.price):'Miễn phí'}<span style="font-size:.7rem;font-weight:400;color:var(--text-2)">/${s.unit.replace('per_','')}</span></div>
+    </div>`).join('');
+}
+
+// ─── BOOKING FLOW ─────────────────────────────────────────────
+function openBooking(roomId) {
+  if (!CP.currentUser) { showAuth('login'); return; }
+  CP.bookingRoom = DB.getRoom(roomId);
+  CP.selectedServices = [];
+  CP.bkStep = 1;
+  document.getElementById('drawer-title').textContent = 'Đặt phòng';
+  document.getElementById('bk-steps').classList.remove('hidden');
+  document.getElementById('booking-overlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderBookingStep();
+}
+
+function closeBooking() {
+  document.getElementById('booking-overlay').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+function closeBookingOutside(e) {
+  if (e.target===document.getElementById('booking-overlay')) closeBooking();
+}
+
+function updateBkSteps() {
+  for (let i=1;i<=3;i++) {
+    const el = document.getElementById('bk-s'+i);
+    el.classList.remove('active','done');
+    if (i===CP.bkStep) el.classList.add('active');
+    else if (i<CP.bkStep) el.classList.add('done');
+  }
+}
+
+function renderBookingStep() {
+  updateBkSteps();
+  const r = CP.bookingRoom;
+  const h = DB.getHotel(r.hotelId);
+  const content = document.getElementById('bk-content');
+  const svcIcons={Restaurant:'🍽',Spa:'💆',Transport:'🚗',RoomService:'🛎',Laundry:'👕',Minibar:'🍾',Recreation:'🏊',Reception:'📋'};
+
+  const roomSummary = `
+    <div class="bk-room-summary">
+      <div class="bk-room-icon"><i class="fa-solid fa-bed"></i></div>
+      <div class="bk-room-info">
+        <h4>${r.name}</h4>
+        <p>${h?.name||''} · Tầng ${r.floor} · ${r.area}m²</p>
+      </div>
+      <div class="bk-room-price">
+        <strong>${fmtMoney(r.price)}</strong><span>/đêm</span>
+      </div>
+    </div>`;
+
+  if (CP.bkStep===1) {
+    const today = new Date().toISOString().slice(0,10);
+    const tmrw  = new Date(Date.now()+864e5).toISOString().slice(0,10);
+    content.innerHTML = `
+      ${roomSummary}
+      <div class="bk-section-title"><i class="fa-regular fa-calendar"></i> Chọn thời gian lưu trú</div>
+      <div class="date-time-grid">
+        <div class="dt-group">
+          <div class="dt-label"><i class="fa-regular fa-calendar-check" style="color:var(--gold)"></i> Ngày nhận phòng *</div>
+          <input type="date" class="dt-input" id="bk-ci" value="${today}" min="${today}" onchange="updateNightsDisplay()">
+        </div>
+        <div class="dt-group">
+          <div class="dt-label"><i class="fa-regular fa-calendar-xmark" style="color:var(--gold)"></i> Ngày trả phòng *</div>
+          <input type="date" class="dt-input" id="bk-co" value="${tmrw}" min="${tmrw}" onchange="updateNightsDisplay()">
+        </div>
+        <div class="dt-group">
+          <div class="dt-label"><i class="fa-regular fa-clock" style="color:var(--gold)"></i> Giờ nhận phòng</div>
+          <select class="dt-input" id="bk-ci-time">
+            ${['14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'].map(t=>`<option>${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="dt-group">
+          <div class="dt-label"><i class="fa-regular fa-clock" style="color:var(--gold)"></i> Giờ trả phòng</div>
+          <select class="dt-input" id="bk-co-time">
+            ${['10:00','11:00','12:00','13:00','14:00'].map(t=>`<option ${t==='12:00'?'selected':''}">${t}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="nights-display" id="nights-display"><i class="fa-solid fa-moon" style="color:var(--gold)"></i> Thời gian lưu trú: <strong>1 đêm</strong></div>
+      <div class="dt-group" style="margin-bottom:16px">
+        <div class="dt-label"><i class="fa-solid fa-users" style="color:var(--gold)"></i> Số khách</div>
+        <select class="dt-input" id="bk-guests" style="max-width:160px">
+          ${Array.from({length:r.capacity},(_,i)=>`<option value="${i+1}">${i+1} khách</option>`).join('')}
+        </select>
+      </div>
+      <div class="dt-group" style="margin-bottom:16px">
+        <div class="dt-label"><i class="fa-solid fa-note-sticky" style="color:var(--gold)"></i> Yêu cầu đặc biệt</div>
+        <textarea class="dt-input" id="bk-notes" style="min-height:64px;resize:none" placeholder="Phòng yên tĩnh, view thoáng, sinh nhật..."></textarea>
+      </div>
+      <button class="btn-bk-primary" onclick="bkNext()"><i class="fa-solid fa-arrow-right"></i> Tiếp theo — Chọn dịch vụ</button>`;
+    updateNightsDisplay();
+  }
+  else if (CP.bkStep===2) {
+    const availSvcs = DB.services.filter(s=>s.available&&s.category!=='VIP');
+    content.innerHTML = `
+      ${roomSummary}
+      <div class="bk-section-title"><i class="fa-solid fa-concierge-bell"></i> Thêm dịch vụ (tuỳ chọn)</div>
+      <div class="svc-picker">
+        ${availSvcs.map(s=>{
+          const sel = CP.selectedServices.includes(s.id);
+          return `<div class="svc-pick-item ${sel?'selected':''}" onclick="toggleSvc('${s.id}',this)">
+            <div class="svc-pick-icon">${svcIcons[s.category]||'📦'}</div>
+            <div class="svc-pick-info">
+              <div class="svc-pick-name">${s.name}</div>
+              <div class="svc-pick-desc">${s.description}</div>
+            </div>
+            <div class="svc-pick-price">${s.price?fmtMoneyS(s.price):'Miễn phí'}</div>
+            <div class="svc-pick-check" id="chk-${s.id}">${sel?'<i class="fa-solid fa-check" style="font-size:.65rem"></i>':''}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div id="svc-total-preview" style="font-size:.82rem;color:var(--text-2);margin-bottom:12px"></div>
+      <button class="btn-bk-primary" onclick="bkNext()"><i class="fa-solid fa-arrow-right"></i> Xem xác nhận & Đặt phòng</button>
+      <button class="btn-bk-ghost" onclick="CP.bkStep=1;renderBookingStep()"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>`;
+    updateSvcPreview();
+  }
+  else if (CP.bkStep===3) {
+    const ci = document.getElementById('bk-ci')?.value || new Date().toISOString().slice(0,10);
+    const co = document.getElementById('bk-co')?.value || new Date(Date.now()+864e5).toISOString().slice(0,10);
+    const ciTime = document.getElementById('bk-ci-time')?.value || '14:00';
+    const coTime = document.getElementById('bk-co-time')?.value || '12:00';
+    const nights = diffDays(ci, co);
+    const guests = document.getElementById('bk-guests')?.value || '1';
+    const notes  = document.getElementById('bk-notes')?.value || '';
+    const roomTotal = r.price * nights;
+    const svcTotal  = CP.selectedServices.reduce((s,id)=>{const sv=DB.getService(id);return s+(sv?sv.price:0);},0);
+    const discount  = CP.currentUser?.loyaltyTier==='Platinum'?roomTotal*0.15:
+                      CP.currentUser?.loyaltyTier==='Gold'?roomTotal*0.10:
+                      CP.currentUser?.loyaltyTier==='Diamond'?roomTotal*0.20:0;
+    const total = roomTotal + svcTotal - discount;
+
+    // Store for confirm
+    CP._pendingBk = { ci, co, ciTime, coTime, nights, guests, notes, roomTotal, svcTotal, discount, total };
+
+    const selSvcs = CP.selectedServices.map(id=>DB.getService(id)).filter(Boolean);
+    content.innerHTML = `
+      ${roomSummary}
+      <div class="bk-section-title"><i class="fa-solid fa-list-check"></i> Xác nhận thông tin đặt phòng</div>
+      <div style="background:var(--dark-3);border-radius:var(--r-md);padding:14px;margin-bottom:14px">
+        ${[
+          ['Khách hàng',`${CP.currentUser.lastName} ${CP.currentUser.firstName}`],
+          ['Số điện thoại',CP.currentUser.phone],
+          ['Nhận phòng',`${fmtDate(ci)} lúc ${ciTime}`],
+          ['Trả phòng', `${fmtDate(co)} lúc ${coTime}`],
+          ['Số đêm',`${nights} đêm`],
+          ['Số khách',`${guests} khách`],
+          ...(selSvcs.length?[['Dịch vụ kèm',selSvcs.map(s=>s.name).join(', ')]]:[]),
+          ...(notes?[['Ghi chú',notes]]:[]),
+        ].map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:.82rem;padding:5px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-2)">${k}</span><span style="font-weight:600;text-align:right;max-width:60%">${v}</span></div>`).join('')}
+      </div>
+      <div class="price-breakdown">
+        <div class="pb-row"><span>Tiền phòng (${nights} đêm × ${fmtMoney(r.price)})</span><span>${fmtMoney(roomTotal)}</span></div>
+        ${svcTotal?`<div class="pb-row"><span>Dịch vụ đi kèm</span><span>${fmtMoney(svcTotal)}</span></div>`:''}
+        ${discount?`<div class="pb-row discount"><span>Ưu đãi thành viên ${CP.currentUser.loyaltyTier} (${discount===roomTotal*0.2?20:discount===roomTotal*0.15?15:discount===roomTotal*0.1?10:0}%)</span><span>- ${fmtMoney(discount)}</span></div>`:''}
+        <div class="pb-row"><span>TỔNG THANH TOÁN</span><span style="color:var(--gold)">${fmtMoney(total)}</span></div>
+      </div>
+      <button class="btn-bk-primary" onclick="confirmBooking()"><i class="fa-solid fa-calendar-check"></i> Xác nhận đặt phòng</button>
+      <button class="btn-bk-ghost" onclick="CP.bkStep=2;renderBookingStep()"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>`;
+  }
+}
+
+function updateNightsDisplay() {
+  const ci = document.getElementById('bk-ci')?.value;
+  const co = document.getElementById('bk-co')?.value;
+  if (!ci||!co) return;
+  const n = diffDays(ci,co);
+  const el = document.getElementById('nights-display');
+  if (el) el.innerHTML = `<i class="fa-solid fa-moon" style="color:var(--gold)"></i> Thời gian lưu trú: <strong>${n} đêm</strong> (${fmtDate(ci)} → ${fmtDate(co)})`;
+  // Update co min
+  const coEl = document.getElementById('bk-co');
+  if (coEl) { if (co <= ci) { coEl.value = new Date(new Date(ci).getTime()+864e5).toISOString().slice(0,10); } }
+}
+
+function toggleSvc(id, el) {
+  const idx = CP.selectedServices.indexOf(id);
+  if (idx>=0) CP.selectedServices.splice(idx,1);
+  else CP.selectedServices.push(id);
+  el.classList.toggle('selected', CP.selectedServices.includes(id));
+  const chk = document.getElementById('chk-'+id);
+  if (chk) chk.innerHTML = CP.selectedServices.includes(id)?'<i class="fa-solid fa-check" style="font-size:.65rem"></i>':'';
+  updateSvcPreview();
+}
+
+function updateSvcPreview() {
+  const total = CP.selectedServices.reduce((s,id)=>{const sv=DB.getService(id);return s+(sv?sv.price:0);},0);
+  const el = document.getElementById('svc-total-preview');
+  if (el) el.innerHTML = CP.selectedServices.length?`<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Đã chọn ${CP.selectedServices.length} dịch vụ — Cộng thêm: <strong style="color:var(--gold)">${fmtMoney(total)}</strong>`:'Chưa chọn dịch vụ nào (có thể bỏ qua)';
+}
+
+function bkNext() {
+  if (CP.bkStep===1) {
+    const ci=document.getElementById('bk-ci')?.value;
+    const co=document.getElementById('bk-co')?.value;
+    if (!ci||!co||co<=ci){toast('error','Ngày không hợp lệ','Ngày trả phòng phải sau ngày nhận phòng');return;}
+  }
+  CP.bkStep++;
+  renderBookingStep();
+}
+
+function confirmBooking() {
+  const bk = CP._pendingBk;
+  if (!bk) return;
+  const id = DB.nextId('BK',DB.bookings);
+  DB.addBooking({
+    id, guestId:CP.currentUser.id, roomId:CP.bookingRoom.id,
+    hotelId:CP.bookingRoom.hotelId, staffId:'ONLINE',
+    checkinDate:bk.ci, checkoutDate:bk.co, nights:bk.nights,
+    roomRate:CP.bookingRoom.price, serviceTotal:bk.svcTotal,
+    discount:bk.discount, total:bk.total, status:'pending',
+    createdAt:new Date().toISOString().slice(0,10),
+    notes:`[Online] Nhận phòng ${bk.ciTime}, trả ${bk.coTime}. ${bk.notes||''}`
+  });
+  DB.updateRoomStatus(CP.bookingRoom.id,'reserved');
+  // Add loyalty points
+  const pts = Math.floor(bk.total/100000)*10;
+  DB.addLoyaltyPoints(CP.currentUser.id, pts);
+  CP.currentUser = DB.getGuest(CP.currentUser.id) || CP.currentUser;
+
+  showBookingSuccess(id, bk, pts);
+}
+
+function showBookingSuccess(id, bk, pts) {
+  const r=CP.bookingRoom, h=DB.getHotel(r.hotelId);
+  document.getElementById('bk-content').innerHTML=`
+    <div class="success-screen">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <div style="font-size:1rem;font-weight:700;color:var(--green);margin-bottom:4px">Đặt phòng thành công!</div>
+      <div class="success-code">${id}</div>
+      <div style="font-size:.78rem;color:var(--text-2);margin-bottom:16px">Mã đặt phòng của bạn — Vui lòng lưu lại</div>
+      <div class="success-details">
+        ${[['Phòng',r.name],['Khách sạn',h?.name||''],['Nhận phòng',`${fmtDate(bk.ci)} ${bk.ciTime}`],['Trả phòng',`${fmtDate(bk.co)} ${bk.coTime}`],['Số đêm',bk.nights+' đêm'],['Tổng tiền',fmtMoney(bk.total)],['Trạng thái','⏳ Chờ xác nhận'],['Điểm tích luỹ',`+${pts} pts`]].map(([k,v])=>`<div class="sd-row"><span style="color:var(--text-2)">${k}</span><span style="font-weight:600">${v}</span></div>`).join('')}
+      </div>
+      <div style="margin-top:14px;padding:10px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:var(--r-md);font-size:.78rem;color:var(--green);display:flex;align-items:center;gap:6px">
+        <i class="fa-solid fa-circle-info"></i> Bộ phận lễ tân sẽ liên hệ xác nhận qua số điện thoại đã đăng ký: ${CP.currentUser.phone}
+      </div>
+    </div>`;
+  document.getElementById('bk-steps').classList.add('hidden');
+  toast('success','Đặt phòng thành công!',`Mã booking: ${id}`);
+  updateNav();
+  renderPortalRooms(); // refresh room availability
+}
+
+// ─── My Bookings ──────────────────────────────────────────────
+function showMyBookings() {
+  if (!CP.currentUser) return;
+  const myBks = DB.bookings.filter(b=>b.guestId===CP.currentUser.id).reverse();
+  const statusLabel={pending:'⏳ Chờ xác nhận',confirmed:'✅ Đã xác nhận',checked_in:'🏨 Đang lưu trú',checked_out:'🏁 Đã trả phòng',cancelled:'❌ Đã huỷ'};
+  document.getElementById('booking-overlay').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+  document.getElementById('bk-steps').classList.add('hidden');
+  document.getElementById('drawer-title').textContent='Booking của tôi';
+  document.getElementById('bk-content').innerHTML = myBks.length===0
+    ? `<div style="text-align:center;padding:40px 20px;color:var(--text-2)"><i class="fa-solid fa-calendar-xmark" style="font-size:2.5rem;display:block;margin-bottom:12px;opacity:.4"></i><div style="font-weight:700">Chưa có đặt phòng nào</div></div>`
+    : myBks.map(b=>{
+        const r=DB.getRoom(b.roomId);
+        const h=DB.getHotel(b.hotelId);
+        return `<div class="mybk-item">
+          <div class="mybk-header">
+            <span class="mybk-id">${b.id}</span>
+            <span style="font-size:.8rem;font-weight:600;color:${b.status==='checked_out'?'var(--text-2)':b.status==='cancelled'?'#ef4444':'var(--green)'}">${statusLabel[b.status]||b.status}</span>
+          </div>
+          <div class="mybk-meta">
+            <span><i class="fa-solid fa-bed"></i>${r?.name||b.roomId}</span>
+            <span><i class="fa-solid fa-hotel"></i>${h?.name||b.hotelId}</span>
+            <span><i class="fa-solid fa-calendar-days"></i>${fmtDate(b.checkinDate)} → ${fmtDate(b.checkoutDate)} (${b.nights}đêm)</span>
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.78rem;color:var(--text-2)">Tạo: ${fmtDate(b.createdAt)}</span>
+            <span class="mybk-total">${fmtMoney(b.total)}</span>
+          </div>
+        </div>`;
+      }).join('');
+  document.getElementById('bk-content').insertAdjacentHTML('beforeend',`
+    <button class="btn-bk-ghost" onclick="closeBooking();document.getElementById('bk-steps').classList.remove('hidden');document.getElementById('drawer-title').textContent='Đặt phòng'">
+      <i class="fa-solid fa-xmark"></i> Đóng
+    </button>`);
+}
+
+// ─── Init ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', ()=>{
+  restoreSession();
+  renderHomePage();
+  updateNav();
+  populateRoomTypeControls();
+  // Set default date
+  const today=new Date().toISOString().slice(0,10);
+  const tmrw=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  if (document.getElementById('qs-ci')) document.getElementById('qs-ci').value=today;
+  if (document.getElementById('qs-co')) document.getElementById('qs-co').value=tmrw;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* animations.css — Page transitions, micro-interactions */
+.page-enter { animation: pageEnter 0.3s cubic-bezier(0.4,0,0.2,1); }
+@keyframes pageEnter { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.slide-in-right { animation: slideInRight 0.3s ease; }
+@keyframes slideInRight { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+
+.pop-in { animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes popIn { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+
+/* Number counter animation */
+.count-up { animation: countUp 0.6s ease-out; }
+@keyframes countUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* Pulse for badges */
+.pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+/* Spinner */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--brand-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* Stagger children */
+.stagger-children > * { animation: pageEnter 0.3s ease both; }
+.stagger-children > *:nth-child(1){animation-delay:0ms}
+.stagger-children > *:nth-child(2){animation-delay:60ms}
+.stagger-children > *:nth-child(3){animation-delay:120ms}
+.stagger-children > *:nth-child(4){animation-delay:180ms}
+.stagger-children > *:nth-child(5){animation-delay:240ms}
+.stagger-children > *:nth-child(6){animation-delay:300ms}
+.stagger-children > *:nth-child(7){animation-delay:360ms}
+.stagger-children > *:nth-child(8){animation-delay:420ms}
